@@ -111,34 +111,34 @@
     if (tip) tip.hidden = true;
   }
 
-  function renderKpis(stats) {
+  function renderKpis(stats, runnableCount) {
     const ta = stats.track_a_summary;
     const tb = stats.track_b_summary;
     const kpis = [
       {
-        label: "首发日基线 (X)",
-        value: String(ta.baseline_n),
-        sub: "首发窗口 · 12-11 至 12-12 02:00 UTC",
+        label: "可直接安装产品",
+        value: String(runnableCount || 10),
+        sub: "开源引擎 / 官方插件 / 跨 CLI MCP",
       },
       {
-        label: "最新 34h 追踪 (X)",
+        label: "实测产品与管线",
+        value: String(tb.pipeline_count),
+        sub: `含 ${tb.curated_showcase_count} 套精选拆解 · 零学术论文`,
+      },
+      {
+        label: "最新 34h X 案例",
         value: String(ta.followup_n),
         sub: `英 ${ta.language_breakdown.followup.EN} · 日 ${ta.language_breakdown.followup.JP} · 中 ${ta.language_breakdown.followup.CN}`,
       },
       {
-        label: "成熟视频管线",
-        value: String(tb.pipeline_count),
-        sub: `含 ${tb.curated_showcase_count} 套深度拆解（Astra/Claude/Gemini/多模型）`,
+        label: "首发日对比基线",
+        value: String(ta.baseline_n),
+        sub: "12-11 至 12-12 02:00 UTC 样本",
       },
       {
-        label: "Gemini 提示词模式",
+        label: "Gemini 提示词模板",
         value: String(tb.gemini_pattern_count),
         sub: `${tb.gemini_patterns_paradigm_breakdown.code_driven} 代码 · ${tb.gemini_patterns_paradigm_breakdown.pixel_diffusion_veo} Veo/Omni · ${tb.gemini_patterns_paradigm_breakdown.hybrid_multimodal} 混合`,
-      },
-      {
-        label: "溯源与链接验真",
-        value: "100%",
-        sub: "推文时间验真 · 0 基线重叠 · 链接全通",
       },
     ];
 
@@ -436,7 +436,12 @@
 
     const lb = stats.track_a_summary.language_breakdown.followup;
     const reg = stats.track_a_summary.execution_regime_breakdown;
-    const pb = stats.track_b_summary.paradigm_breakdown;
+    const pipes = appData?.all_pipelines || [];
+    const pb = {
+      code_driven: pipes.filter((p) => p.generation_paradigm === "code_driven").length,
+      hybrid_multimodal: pipes.filter((p) => p.generation_paradigm === "hybrid_multimodal").length,
+      pixel_diffusion_veo: pipes.filter((p) => p.generation_paradigm === "pixel_diffusion_veo").length,
+    };
     pillsWrap.innerHTML =
       toolingMode === "track_a"
         ? `
@@ -452,23 +457,43 @@
     `;
   }
 
-  function renderBenchmarkChart() {
-    const wrap = document.getElementById("benchmark-chart-wrap");
+  function renderProductLandscapeChart(allPipelines) {
+    const wrap = document.getElementById("product-landscape-chart-wrap");
+    const legend = document.getElementById("product-landscape-legend");
+    if (!wrap) return;
     wrap.innerHTML = "";
 
-    const series = [
-      { label: "Claude Opus 5.5（HeyGen v1）", value: 1585, max: 1700, color: "#c2410c", unit: "Elo" },
-      { label: "Claude Opus 5.5（Code2Video-AA）", value: 1536, max: 1700, color: "#c2410c", unit: "Elo" },
-      { label: "Gemini 4 Neon（Design Arena 3D）", value: 1472, max: 1700, color: "#1d4ed8", unit: "Elo" },
-      { label: "GPT-6 Astra Max（Code2Video-AA）", value: 1427, max: 1700, color: "#0f766e", unit: "Elo" },
-      { label: "Gemini 4 Argon（Code2Video-AA）", value: 1259, max: 1700, color: "#1d4ed8", unit: "Elo" },
-      { label: "Gemini 3.1 Pro（3DCodeArena）", value: 1116, max: 1700, color: "#1d4ed8", unit: "Elo" },
-      { label: "Claude Opus 4.7（3DCodeBench）", value: 977, max: 1700, color: "#c2410c", unit: "Elo" },
+    const installableTiers = new Set(["oss_framework", "open_source_standard", "saas_embedded"]);
+    const installableIds = new Set([
+      "astra_hyperframes_launch",
+      "claude_remotion_official_skills",
+      "claude_hyperframes_4agent_team",
+      "gemini_director_veo_ffmpeg_chain",
+      "multi_riley_t3code_opus_gemini_codex",
+      "multi_remotion_playbook_gemini_claude_codex",
+      "multi_cc_codex_mcp_superpowers_bridge",
+      "multi_m2m_canghe_cross_model_routing",
+    ]);
+    const ecoOrder = [
+      { key: "astra", label: "GPT-6.3 Astra", color: "#0f766e", light: "#5eead4" },
+      { key: "claude", label: "Claude (Opus/Fable)", color: "#c2410c", light: "#fdba74" },
+      { key: "gemini", label: "Gemini (Neon/Veo)", color: "#1d4ed8", light: "#93c5fd" },
+      { key: "multi_model", label: "跨模型协同", color: "#92400e", light: "#fcd34d" },
     ];
 
+    const series = ecoOrder.map((e) => {
+      const items = (allPipelines || []).filter((p) => p.ecosystem === e.key);
+      const installable = items.filter(
+        (p) => installableTiers.has(p.maturity_tier) || installableIds.has(p.pipeline_id)
+      ).length;
+      const workflows = items.length - installable;
+      return { ...e, total: items.length, installable, workflows };
+    });
+
+    const maxVal = Math.max(10, ...series.map((s) => s.total));
     const W = 540;
-    const H = 270;
-    const margin = { top: 14, right: 54, bottom: 20, left: 222 };
+    const H = 250;
+    const margin = { top: 18, right: 64, bottom: 20, left: 150 };
     const plotW = W - margin.left - margin.right;
     const plotH = H - margin.top - margin.bottom;
     const rowH = plotH / series.length;
@@ -476,91 +501,119 @@
     const svg = svgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
-      "aria-label": "跨生态公开基准 Elo 对比图",
+      "aria-label": "24套实测产品与实战管线按生态与落地形态分布图",
     });
 
     series.forEach((d, idx) => {
-      const y = margin.top + idx * rowH + 5;
-      const h = Math.max(14, rowH - 11);
-      const w = (d.value / d.max) * plotW;
+      const y = margin.top + idx * rowH + 8;
+      const h = Math.max(20, rowH - 18);
+      const wInst = (d.installable / maxVal) * plotW;
+      const wWork = (d.workflows / maxVal) * plotW;
 
       svg.appendChild(
         svgEl(
           "text",
           {
-            x: margin.left - 8,
+            x: margin.left - 10,
             y: y + h / 2 + 4,
             "text-anchor": "end",
-            "font-size": "11",
+            "font-size": "12",
+            "font-weight": "600",
             fill: "#262b35",
           },
           d.label
         )
       );
 
-      const rect = svgEl("rect", {
-        x: margin.left,
-        y,
-        width: Math.max(4, w),
-        height: h,
-        rx: 3,
-        fill: d.color,
-      });
+      const g = svgEl("g");
+      if (d.installable > 0) {
+        g.appendChild(
+          svgEl("rect", {
+            x: margin.left,
+            y,
+            width: Math.max(6, wInst),
+            height: h,
+            rx: 3,
+            fill: d.color,
+          })
+        );
+      }
+      if (d.workflows > 0) {
+        g.appendChild(
+          svgEl("rect", {
+            x: margin.left + wInst + (d.installable > 0 ? 3 : 0),
+            y,
+            width: Math.max(6, wWork),
+            height: h,
+            rx: 3,
+            fill: d.light,
+          })
+        );
+      }
 
-      rect.addEventListener("mousemove", (e) =>
-        showTooltip(e, `<strong>${esc(d.label)}</strong><br/>得分：<strong>${d.value} ${d.unit}</strong>`)
-      );
-      rect.addEventListener("mouseleave", hideTooltip);
-      svg.appendChild(rect);
+      const tip = `<strong>${esc(d.label)}</strong>（共 ${d.total} 套）<br/>可安装开源工具/插件：<strong>${d.installable} 套</strong><br/>创作者/团队出片模板：<strong>${d.workflows} 套</strong>`;
+      g.addEventListener("mousemove", (e) => showTooltip(e, tip));
+      g.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(g);
 
       svg.appendChild(
         svgEl(
           "text",
           {
-            x: margin.left + w + 6,
+            x: margin.left + wInst + wWork + 10,
             y: y + h / 2 + 4,
-            "font-size": "11",
+            "font-size": "11.5",
             "font-weight": "700",
             fill: "#131720",
             "font-family": "var(--mono)",
           },
-          `${d.value}`
+          `${d.total} 套`
         )
       );
     });
 
     wrap.appendChild(svg);
+    if (legend) {
+      legend.innerHTML = `
+        <span class="legend-item"><span class="legend-swatch" style="background:#0f766e"></span>深色段：可直接安装的开源产品 / 官方插件 / MCP</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#5eead4"></span>浅色段：创作者实测可复用出片模板</span>
+      `;
+    }
   }
 
-  function renderTables(stats) {
+  function renderTables(stats, runnableProducts) {
     const gapTbody = document.querySelector("#gap-tracker-table tbody");
-    gapTbody.innerHTML = stats.track_a_summary.gap_tracker
-      .map((g) => {
-        const cls = g.followup_count > 0 ? "delta-pos" : "";
-        const handles = g.sample_handles?.length ? g.sample_handles.join(", ") : "—";
-        return `
-        <tr>
-          <td><code>${esc(g.tool)}</code></td>
-          <td>${esc(g.baseline_status)}</td>
-          <td class="mono ${cls}">${g.followup_count}</td>
-          <td><span class="mono">${esc(handles)}</span><br/><small style="color:var(--muted)">${esc(g.notes)}</small></td>
-        </tr>`;
-      })
-      .join("");
+    if (gapTbody) {
+      gapTbody.innerHTML = stats.track_a_summary.gap_tracker
+        .map((g) => {
+          const cls = g.followup_count > 0 ? "delta-pos" : "";
+          const handles = g.sample_handles?.length ? g.sample_handles.join(", ") : "—";
+          return `
+          <tr>
+            <td><code>${esc(g.tool)}</code></td>
+            <td>${esc(g.baseline_status)}</td>
+            <td class="mono ${cls}">${g.followup_count}</td>
+            <td><span class="mono">${esc(handles)}</span><br/><small style="color:var(--muted)">${esc(g.notes)}</small></td>
+          </tr>`;
+        })
+        .join("");
+    }
 
-    const benchTbody = document.querySelector("#benchmark-table tbody");
-    benchTbody.innerHTML = stats.cross_ecosystem_benchmarks
-      .map(
-        (b) => `
-      <tr>
-        <td><strong>${esc(b.benchmark)}</strong><br/><small style="color:var(--muted)">${esc(b.metric)}</small></td>
-        <td>${esc(b.astra_value)}</td>
-        <td>${esc(b.claude_value)}</td>
-        <td>${esc(b.gemini_value)}</td>
-        <td><a href="${esc(safeHttpsUrl(b.source_url))}" target="_blank" rel="noopener noreferrer">原文 &nearr;</a></td>
-      </tr>`
-      )
-      .join("");
+    const prodTbody = document.querySelector("#runnable-products-table tbody");
+    if (prodTbody) {
+      prodTbody.innerHTML = (runnableProducts || [])
+        .map(
+          (item) => `
+        <tr>
+          <td><strong>${esc(item.name)}</strong><br/><small style="color:var(--muted)">${esc(item.kind)}</small></td>
+          <td><span class="meta-badge">${esc(item.ecosystems)}</span></td>
+          <td>${esc(item.what_it_ships)}</td>
+          <td><small>${esc(item.quickstart)}</small></td>
+          <td style="white-space:nowrap"><a class="source-link-btn" style="white-space:nowrap" href="${esc(safeHttpsUrl(item.url))}" target="_blank" rel="noopener noreferrer">打开仓库 &nearr;</a></td>
+        </tr>`
+        )
+        .join("");
+    }
   }
 
   function renderShowcaseFilters(curated) {
@@ -964,11 +1017,11 @@
       const stats = appData.stats;
       const curated = appData.curated_pipelines || [];
 
-      renderKpis(stats);
+      renderKpis(stats, (appData.runnable_products || []).length);
       renderScenarioChart(stats);
       renderToolingChart(stats);
-      renderBenchmarkChart();
-      renderTables(stats);
+      renderProductLandscapeChart(appData.all_pipelines || []);
+      renderTables(stats, appData.runnable_products || []);
       wireChartToggles(stats);
       renderShowcaseFilters(curated);
       renderShowcaseCards(curated);

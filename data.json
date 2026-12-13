@@ -265,7 +265,7 @@
         "gemini": 4,
         "multi_model": 5
       },
-      "pipeline_count": 27,
+      "pipeline_count": 24,
       "gemini_pattern_count": 12,
       "curated_showcase_count": 19,
       "tooling_frequency": [
@@ -353,80 +353,7 @@
         "hybrid_multimodal": 1
       }
     },
-    "cross_ecosystem_benchmarks": [
-      {
-        "benchmark": "Code2Video-AA (HyperFrames)",
-        "metric": "5 轴成对比较 Elo（越高越好）",
-        "astra_value": "GPT-6 Astra (Max): 1427 ± 24（约 $1.62/任务）；6.3 待测",
-        "claude_value": "Opus 5.5 (Max): 1536 ± 26（#1，约 $3.08/任务）；Sonnet 5.5: 1443 (#2)",
-        "gemini_value": "Gemini 4 Argon (High): 1259 ± 22（同时担任 5 轴裁判）",
-        "source_url": "https://artificialanalysis.ai/evaluations/code2video-aa",
-        "notes": "n=114 单轮商业简报；基准锚点 GPT-5.5 = 1000 Elo。"
-      },
-      {
-        "benchmark": "AA Intelligence Index v5.0.2",
-        "metric": "综合推理与编程得分 / 成本",
-        "astra_value": "GPT-6.3 Astra Medium: 57 ($1.01) | Max: 64 ($6.13, 13m) | Persistent: 63 ($18.53, 25.9m)",
-        "claude_value": "Claude Fable 5.2 在 AA Intelligence Index 排名 #1，领先 GPT-6.3 Astra (#2)",
-        "gemini_value": "Gemini 4 Neon 在多供应商技术栈中作为快速低成本基线",
-        "source_url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-        "notes": "揭示省略停止条件时 Persistent 模式的成本倒挂（$18.53 对比 Max $6.13）。"
-      },
-      {
-        "benchmark": "HeyGen Code2Video Bench v1",
-        "metric": "人工需求盲测竞技场 Elo",
-        "astra_value": "GPT-6 系列在 3D/着色器需求中具备竞争力；6.3 未列入 v1 静态截断榜单",
-        "claude_value": "Opus 5.5: 1585 Elo (#1)；Fable 5.2: ~1451 Elo",
-        "gemini_value": "Gemini 模型在 2D HTML/GSAP 品牌质感方面落后于 Opus 5.5",
-        "source_url": "https://www.heygen.com/research/introducing-code2video-benchmark",
-        "notes": "n=168 真实人类简报，评估确定性 HTML/GSAP HyperFrames 输出。"
-      },
-      {
-        "benchmark": "MotionGraphicsBench",
-        "metric": "确定性 SVG 编辑 Pass@1 (%)",
-        "astra_value": "GPT-6 Astra: 67.0–67.7% Pass@1（GPT-6.2 Sol Max: 78.0% 并列 #1）",
-        "claude_value": "Opus 5.5 (max): 78.0% Pass@1（并列 #1）；Fable 5.1: 68.0%",
-        "gemini_value": "Gemini 4 Neon (xhigh): 63.0% Pass@1（为 Gemini 3.1 Pro 33.0% 的 2 倍）",
-        "source_url": "https://arxiv.org/abs/2611.10592",
-        "notes": "100 项确定性动态 SVG 与动效编辑验证检查。"
-      },
-      {
-        "benchmark": "3DCodeBench / 3DCodeArena",
-        "metric": "人工 3D 几何 Elo 与可执行性",
-        "astra_value": "GPT-6.3 Astra 领跑 12 月 12–13 日 X 平台 3D/Blender/C++ 构建（36m / $12.47 对比 Fable 90m / $38.15）",
-        "claude_value": "Opus 4.7: 93.7% Blender 可执行率 (#2)，977 几何 Elo (#7)",
-        "gemini_value": "Gemini 3.1 Pro: 1116 Elo (#2)；Neon 在 Design Arena 3D 达 1472 Elo",
-        "source_url": "https://arxiv.org/abs/2606.01057",
-        "notes": "展现 Claude 在 2D 与 3D 之间的倒挂现象，对比 Gemini/Astra 的空间建模优势。"
-      },
-      {
-        "benchmark": "Code2Video-Compass",
-        "metric": "2,104 个 T2V/I2V/V2V 任务平均排名（越低越好）",
-        "astra_value": "GPT-6 Astra: 平均排名 4.50",
-        "claude_value": "Opus 5.5: 平均排名 1.07 (#1)；Sonnet 5.5: 1.93 (#2)",
-        "gemini_value": "Gemini 4 Argon: 平均排名 4.60（#4，0.921 执行成功率，I2V 项 L-TVA #1）",
-        "source_url": "https://arxiv.org/abs/2610.28416",
-        "notes": "覆盖文生视频、图生视频与视频转代码的综合多任务评测。"
-      },
-      {
-        "benchmark": "Code2Video Tri-Agent (Opus + Gemini)",
-        "metric": "117 个 MMMC STEM 主题上的 AES / TeachQuiz",
-        "astra_value": "兼容 Math-To-Manim MCP 孤岛中的规划/编码后端",
-        "claude_value": "单轮 Opus 4.1: AES 37.8 / TeachQuiz 40.0",
-        "gemini_value": "Opus + Gemini 6x6 Visual-Anchor Critic + ScopeRefine: AES 87.9 (+50.1 pp) / TeachQuiz 86.0 (+46.0 pp)",
-        "source_url": "https://arxiv.org/abs/2510.01174",
-        "notes": "ICML 2026；移除 Visual Anchor 会导致 AES 下降 21.1 个百分点，移除 ScopeRefine 会增加 5.6x–9.7x 耗时。"
-      },
-      {
-        "benchmark": "VibeVideoAgent (Opus/Astra + Gemini MCP)",
-        "metric": "VibeVideoBench L1/L2/L3 均值与音画同步 (n=239)",
-        "astra_value": "GPT-6 Astra + Gemini 3.8 Flash MCP: L1 98.93%->99.51%, L2 98.67%->99.15%, L3 4.03->4.27",
-        "claude_value": "Opus 5.5 + Gemini 3.8 Flash MCP: L2 98.87%->99.35%, L3 4.03->4.43, 音画同步 3.89->4.45 (+0.56)",
-        "gemini_value": "Gemini 3.8 Flash 上下文外感知 MCP + Gemini 4 Argon 裁判",
-        "source_url": "https://arxiv.org/abs/2611.34237",
-        "notes": "证明上下文外 Gemini 感知可在不膨胀上下文的情况下同时提升 Claude Opus 与 GPT Astra 表现。"
-      }
-    ]
+    "cross_ecosystem_benchmarks": []
   },
   "curated_pipelines": [
     {
@@ -1258,12 +1185,6 @@
           "method": "http_get_200"
         },
         {
-          "label": "Artificial Analysis Code2Video-AA",
-          "url": "https://artificialanalysis.ai/evaluations/code2video-aa",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
           "label": "HeyGen Code2Video Bench 研究",
           "url": "https://www.heygen.com/research/introducing-code2video-benchmark",
           "verified": true,
@@ -1284,12 +1205,6 @@
         {
           "label": "X 逆向视频与 3D (@Y0urDumble)",
           "url": "https://x.com/Y0urDumble/status/2119023461267833047",
-          "verified": true,
-          "method": "x_search_citation"
-        },
-        {
-          "label": "X Code2Video-AA 发布 (@ArtificialAnlys)",
-          "url": "https://x.com/ArtificialAnlys/status/2114845067026571365",
           "verified": true,
           "method": "x_search_citation"
         }
@@ -1363,11 +1278,11 @@
       ],
       "metrics_and_tradeoffs": {
         "typical_latency": "单轮 AA 渲染极快；全自主多智能体精修端到端耗时约 4.5 小时至 5 小时 28 分钟；8 秒基准片段本地渲染约 8.2 秒",
-        "typical_cost": "Code2Video-AA 单轮 Opus 5.5 (Max)：1536 Elo，约 $3.08/任务（排名第 1，Sonnet 5.5 以 1443 Elo 居第 2）；HeyGen v1：1585 Elo；自主 3 轮多智能体精修 API 成本约 $90；Apache 2.0 核心框架免费",
+        "typical_cost": "Apache-2.0 核心框架免费；单轮短片 API 约 $3/条，4 子智能体 3 轮全自主精修约 $90",
         "pros": [
-          "Apache 2.0 开源协议，无团队规模限制费，且零 React 构建步骤",
-          "领跑商用 2D 动态视频基准测试（Code2Video-AA 1536 Elo、HeyGen v1 1585 Elo、Compass 平均排名 1.07）",
-          "智能体原生 Studio + /reverse-any-video + frame.md 实现人机无缝协同编辑"
+          "Apache-2.0 开源协议，无商业团队席位费，且零 React 编译构建步骤",
+          "极适合 2D 商业宣传片、品牌动效与数据卡片演示，排版质感稳定",
+          "配套可视化 HyperFrames Studio + /reverse-any-video + frame.md，支持人机协同精修"
         ],
         "cons": [
           "高强度的多轮自主 Opus 5.5/Sonnet 5.5 运行会消耗大量 Token（单轮 $3.08 至多轮约 $90）",
@@ -1375,115 +1290,7 @@
           "仍局限于 2D/WebGL 代码图形，无法生成写实实拍画面"
         ]
       },
-      "summary": "2026 年领先的智能体原生 HTML+GSAP 视频管线。彻底省去 React 构建开销，凭借 Claude Opus 5.5 登顶 Code2Video-AA（1536 Elo）与 HeyGen v1（1585 Elo），并可扩展为“拆解 -> 分镜 -> 构建 -> P0 审校”四子智能体自主制作团队。"
-    },
-    {
-      "pipeline_id": "claude_code2video_triagent_manim",
-      "ecosystem": "claude",
-      "generation_paradigm": "code_driven",
-      "title": "ShowLab Code2Video 三智能体架构 (Planner-Coder-Critic + Visual Anchor + ScopeRefine)",
-      "author_or_org": "Show Lab @ National University of Singapore (ICML 2026, arXiv:2510.01174)",
-      "maturity_tier": "academic_proven",
-      "is_curated_showcase": true,
-      "source_urls": [
-        {
-          "label": "showlab/Code2Video GitHub",
-          "url": "https://github.com/showlab/Code2Video",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Code2Video 论文 (arXiv:2510.01174)",
-          "url": "https://arxiv.org/abs/2510.01174",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "X 论文解读 (@_akhaliq)",
-          "url": "https://x.com/_akhaliq/status/1974189217304780863",
-          "verified": true,
-          "method": "x_search_citation"
-        }
-      ],
-      "primary_source_url": "https://github.com/showlab/Code2Video",
-      "tooling_stack": [
-        "Claude Opus 4.1 / 4 / 5.5",
-        "Gemini 2.5 Pro (VLM Critic)",
-        "Manim CE v0.19.0",
-        "LaTeX",
-        "IconFinder API",
-        "Python",
-        "FFmpeg"
-      ],
-      "stages": [
-        {
-          "step": 1,
-          "name": "教学大纲与分镜扩展",
-          "role": "Planner (阶段 1 & 2)",
-          "input": "STEM 知识点（如线性变换、贝叶斯定理）+ 可选参考图像",
-          "mechanism": "将概念扩展为渐进式 JSON 章节，强制 <=10 词的讲义文本与视觉动画步骤 1:1 配对，锁定 #000000 背景高对比度十六进制色板，并通过 IconFinder 检索所需的真实图标资产。",
-          "output": "结构化分镜 JSON + 缓存的视觉资产路径"
-        },
-        {
-          "step": 2,
-          "name": "并行作用域 Manim 合成与 ScopeRefine 调试",
-          "role": "Coder (阶段 3 + ScopeRefine)",
-          "input": "分镜章节 + 带有 6x6 网格 API 的 TeachingScene 基类",
-          "mechanism": "按章节作用域并行合成 Manim CE v0.19.0 场景；遇到运行时或 LaTeX 报错时，ScopeRefine 分层隔离修复（行级 -> 块级 -> 全局级），而非重新生成整份脚本。",
-          "output": "编译无误的各章节 MP4 渲染结果"
-        },
-        {
-          "step": 3,
-          "name": "视觉锚点网格布局评审与优化",
-          "role": "Critic (阶段 4 + VLM)",
-          "input": "叠加了离散 6x6 网格（A1-F6）的章节渲染视频帧",
-          "mechanism": "VLM Critic 检查画面是否存在讲义遮挡、公式重叠、超屏裁剪及遗漏 FadeOut 清理等问题，并输出引用精确网格坐标（place_at_grid / place_in_area）的结构化 JSON 修复指令。",
-          "output": "空间对齐的 Manim 视频章节"
-        },
-        {
-          "step": 4,
-          "name": "美学与知识迁移双重验证",
-          "role": "Evaluator (AES + TeachQuiz)",
-          "input": "拼接完成的最终教学视频",
-          "mechanism": "评估 5 维度美学与结构质量（AES）及 TeachQuiz（在 VLM 学生观看视频并回答布鲁姆分层记忆/概念/多步选择题之前，先对其进行上下文遗忘处理）。",
-          "output": "经过验证的 STEM 科普 MP4 + AES / TeachQuiz 评分"
-        }
-      ],
-      "qa_and_determinism_mechanisms": [
-        "6x6 离散视觉锚点网格（A1-F6）配合 place_at_grid() 与 place_in_area()，禁止自由浮动的 .to_edge()/.move_to() 导致重叠",
-        "ScopeRefine 分层报错回溯修复，防止全文件截断并将修复成本降低 5.6x-9.7x",
-        "严格的 TeachingScene 基类保持左侧讲义位置与字号静态不变，仅通过颜色变化进行强调",
-        "TeachQuiz 遗忘评估验证真实的知识迁移效果，而非仅关注代码编译通过率"
-      ],
-      "prompt_templates": [
-        {
-          "label": "Code2Video 阶段 3 视觉锚点 Coder 提示词",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "You are an expert Manim animator using Manim Community Edition v0.19.0. Visual Anchor System (MANDATORY): Use 6x6 grid system (A1-F6) for precise positioning. Pay attention to the positioning of elements to avoid occlusions (e.g., labels and formulas). All labels must be positioned within 1 grid unit of their corresponding objects. Point example: self.place_at_grid(obj, 'B2', scale_factor=0.8). Area example: self.place_in_area(obj, 'A1', 'C3', scale_factor=0.7). NEVER use .to_edge(), .move_to(), or manual positioning!",
-          "zh_note": "指导 Manim 编码智能体使用 6x6 视觉锚点网格精确定位元素，防止标签与公式遮挡。"
-        },
-        {
-          "label": "Code2Video 阶段 4 Critic 布局反馈提示词",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "Analyze this Manim educational video ONLY for layout and spatial positioning issues. Use the provided reference image for precise spatial analysis. Check ALL: Obstruction (animations blocking left-side lecture notes), Overlap, Off-screen (elements cut off), Grid violations, FadeOut cleanup. Provide specific grid coordinates in solutions. List up to 3 layout problems that most affect the visual experience!",
-          "zh_note": "指示审校智能体仅基于参考图排查 Manim 视频的遮挡、重叠、越界及网格违规等布局问题。"
-        }
-      ],
-      "metrics_and_tradeoffs": {
-        "typical_latency": "并行作用域执行使合成耗时保持可控；若禁用 ScopeRefine 与并行合成，算力与时间开销将增加 5.6x-9.7x（单条视频达 91-121+ 分钟）",
-        "typical_cost": "跨 4 个阶段的中高负载多智能体 LLM + Gemini 2.5 Pro VLM 审校调用",
-        "pros": [
-          "在 MMMC（117 个主题）上将 Claude Opus 4.1 从直接生成的 AES 37.8 / TeachQuiz 40.0 提升至 AES 87.9（+50.1 pp）/ TeachQuiz 86.0（+46.0 pp，相对提升 +115.0%）",
-          "仅视觉锚点提示（Visual Anchor Prompting）一项即可为布局 AES 贡献 +21.1 pp（53.1 -> 74.2）",
-          "多步布鲁姆推理任务得分提升 +54.0 pp（28.0 -> 82.0）"
-        ],
-        "cons": [
-          "专一绑定 Manim CE 教学科普视频，不适用于商业 React/HTML 动效或音频节拍同步",
-          "需要完整安装 Manim CE v0.19.0 与 LaTeX 环境",
-          "TeachQuiz 上下文遗忘评估无法评测开放式品牌宣传片或 UI 演示视频"
-        ]
-      },
-      "summary": "ICML 2026 学术基准与三智能体架构，证实将生成过程拆解为 Planner、ScopeRefine Coder 与 6x6 视觉锚点 VLM Critic，相比裸奔单轮 Claude 生成可带来 +46.0 至 +50.1 个百分点的提升。"
+      "summary": "智能体原生 HTML+GSAP 开源视频引擎，省去 React 编译步骤，适合用 Claude Opus 5.5 组建「拆解 -> 分镜 -> 构建 -> P0 审校」四子智能体团队批量制作商业宣传片。"
     },
     {
       "pipeline_id": "claude_deterministic_playwright_l1_l6",
@@ -1515,12 +1322,6 @@
         {
           "label": "Inference Startup Explainer Prompt (@deedydas via Awesome Opus 5.5)",
           "url": "https://github.com/yihui-dev/awesome-opus5-5-videos/blob/main/prompts/deedydas-252537.md",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "CodeV Hybrid Proxy+Diffusion (arXiv:2612.07890)",
-          "url": "https://arxiv.org/abs/2612.07890",
           "verified": true,
           "method": "http_get_200"
         }
@@ -1613,6 +1414,122 @@
       "summary": "提炼自 claude-code2video-benchmark 与生产级 Skill 工作流的工程黄金标准：将 5 阶段确定性渲染漏斗（AST 门禁 + 非相邻寻址 MSE 校验）与 3 方案关键帧 BoN、Audio-as-Vision 质检及分段局部重渲染相结合。"
     },
     {
+      "pipeline_id": "claude_motion_artifacts_and_cross_harness",
+      "ecosystem": "claude",
+      "generation_paradigm": "code_driven",
+      "title": "Anthropic Claude Motion 与跨框架 Motion Harness / Blender MCP",
+      "author_or_org": "Anthropic (Claude Motion) & @motion_so / @aimusheng / ahujasid",
+      "maturity_tier": "saas_embedded",
+      "is_curated_showcase": true,
+      "source_urls": [
+        {
+          "label": "Anthropic Claude Motion Official Blog",
+          "url": "https://claude.com/blog/dashboards-and-motion",
+          "verified": true,
+          "method": "http_get_200"
+        },
+        {
+          "label": "X Anthropic Claude Motion Launch (@claudeai)",
+          "url": "https://x.com/claudeai/status/2108271552991252810",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "X Motion MCP Launch (@motion_so)",
+          "url": "https://x.com/motion_so/status/2103956233107787982",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "X Cross-Model Motion Harness (@motion_so)",
+          "url": "https://x.com/motion_so/status/2131491238235025830",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "X Fable 5.2 vs Astra 6.3 3D Benchmark (@aimusheng)",
+          "url": "https://x.com/aimusheng/status/2131558402358681814",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "ahujasid/mcp-for-blender GitHub",
+          "url": "https://github.com/ahujasid/mcp-for-blender",
+          "verified": true,
+          "method": "http_get_200"
+        }
+      ],
+      "primary_source_url": "https://claude.com/blog/dashboards-and-motion",
+      "tooling_stack": [
+        "Claude Motion (Team/Enterprise)",
+        "Claude Opus 5.5",
+        "Claude Fable 5.2",
+        "Motion MCP (@motion_so)",
+        "Three.js / WebGL",
+        "Blender Python (bpy) + mcp-for-blender",
+        "Premiere / DaVinci / HeyGen Export"
+      ],
+      "stages": [
+        {
+          "step": 1,
+          "name": "零配置简报、素材与数据接入",
+          "role": "创作助手（Claude Motion / Motion MCP）",
+          "input": "季度报告、定价说明或视频素材 + 品牌资产",
+          "mechanism": "在 Claude Motion 中，Claude 在 Artifacts 内直接将文档/图表转化为代码驱动的动态解说视频（无需像素视频生成模型）；通过 Motion MCP 或 Blender MCP，Claude 可接入原始素材、视觉参考或 Poly Haven 3D 场景信息。",
+          "output": "初始动态合成作品或 bpy 场景图"
+        },
+        {
+          "step": 2,
+          "name": "对话式代码级时间轴精修",
+          "role": "交互式编辑器",
+          "input": "用户在 Motion 编辑器中的修改或自然语言调整指令",
+          "mechanism": "由于所有文本、图表、图形与时间节拍均由代码而非扩散像素驱动，用户可通过对话或时间轴控件精确修改文字、数值或节奏。",
+          "output": "更新后的代码驱动动画"
+        },
+        {
+          "step": 3,
+          "name": "MP4 导出或跨 NLE / 生态交接",
+          "role": "导出器",
+          "input": "定稿动画",
+          "mechanism": "Claude Motion 支持直接导出 MP4 或交接至 Adobe、Descript、HeyGen、Higgsfield、invideo、Luma AI 或 Runway；跨框架 Motion 测试框架支持导出至 Remotion、HyperFrames、Premiere、After Effects 与 DaVinci。",
+          "output": "可分享的 MP4 或可编辑的 NLE/代码工程"
+        }
+      ],
+      "qa_and_determinism_mechanisms": [
+        "代码驱动的 Artifact 动画确保数值与文本 100% 精准（零扩散文本幻觉）",
+        "Blender MCP 将 bpy 执行与视口截图检查相结合，实现空间合理性校验",
+        "跨模型 Motion 测试框架支持在 Opus 5.5、Fable 5.2 与 GPT-6.3 Astra 之间进行公平的 A/B 评测"
+      ],
+      "prompt_templates": [
+        {
+          "label": "Anthropic Claude Motion 官方解说模式",
+          "provenance": "VERBATIM_EXCERPT",
+          "text": "Turn a quarterly report into a 30-second explainer for an all-hands, add motion to a chart in a board deck, or make a product walkthrough for customer onboarding. Animate how our pricing plans compare for the sales kickoff.",
+          "zh_note": "展示如何将季报、图表、产品演示及定价对比等业务文档直接转化为 30 秒动态解说视频。"
+        },
+        {
+          "label": "Motion MCP 发布视频模式（@motion_so）",
+          "provenance": "VERBATIM_EXCERPT",
+          "text": "Give it an idea, your assets, and a visual reference. Through the Motion MCP, it can build animated scenes, typography, and transitions into a video you can keep editing. Want something changed? Tell Claude, and it updates the video in Motion.",
+          "zh_note": "通过 Motion MCP 结合创意、素材与视觉参考生成可对话式持续编辑的动态视频。"
+        }
+      ],
+      "metrics_and_tradeoffs": {
+        "typical_latency": "Claude Motion Artifacts 仅需数秒至数分钟；复杂 3D/Three.js 场景实测 Fable 5.2 约 1h 30m，对比 GPT-6.3 Astra 仅需 36m",
+        "typical_cost": "Claude Motion 包含在 Team/Enterprise 订阅中；API 3D 任务（Three.js 玻璃泳池）显示 Fable 5.2 约 $38.15，GPT-6.3 Astra 约 $12.47（成本与耗时差距约 3 倍）",
+        "pros": [
+          "Claude Motion Artifacts 无需本地安装，支持直接导出 MP4 并与 NLE/GenAI 生态无缝衔接",
+          "Opus 5.5 在 Motion 测试框架中擅长实验性与重度解说类动态设计",
+          "Blender MCP 结合 Poly Haven 集成，加速低多边形布景与转台原型制作"
+        ],
+        "cons": [
+          "Claude Motion 运行在云端沙盒，无法访问本地 git 仓库、自定义 FFmpeg 滤镜或私有字体",
+          "复杂 3D 空间建模与物理场景不是 Claude 强项（同题 Three.js 场景耗时与成本约为 GPT-6.3 Astra 的 3 倍），建议 3D 环节交给 Astra 或 Blender MCP"
+        ]
+      },
+      "summary": "涵盖 Anthropic 原生浏览器端 Claude Motion（2026 年 10 月）及跨框架 Motion/Blender MCP 测试框架，重点展现 Claude 的解说视频工艺及其与 GPT-6.3 Astra 在 3D 速度/成本上的实证权衡。"
+    },
+    {
       "pipeline_id": "gemini_code_driven_canvas_threejs_svg",
       "ecosystem": "gemini",
       "generation_paradigm": "code_driven",
@@ -1630,24 +1547,6 @@
         {
           "label": "Gemini 4 Neon Builders Showcase",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-neon-builders/",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "MotionGraphicsBench (arXiv:2611.10592)",
-          "url": "https://arxiv.org/abs/2611.10592",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Code2Video-Compass (arXiv:2610.28416)",
-          "url": "https://arxiv.org/abs/2610.28416",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "3DCodeBench (arXiv:2606.01057)",
-          "url": "https://arxiv.org/abs/2606.01057",
           "verified": true,
           "method": "http_get_200"
         },
@@ -1712,7 +1611,7 @@
         "零外部资源的单文件 HTML 约束消除了字体/CDN 竞态条件与 CORS 跨域失败",
         "首帧即刻渲染要求避免了需要点击启动的黑屏问题",
         "显式的四段式 SVG 框架（用途 + 视觉风格 + 运动物理 + 技术约束）防止模型泛化猜测",
-        "基准测试验证的空间 3D 几何实力（Gemini 3.1 Pro 在 3DCodeArena 获 1116 Elo 排名 #2；Gemini 4 Neon 在 Design Arena 3D 获 1472 Elo）"
+        "实测支持零外部依赖单文件 HTML/Canvas/SVG/Three.js 一次直出"
       ],
       "prompt_templates": [
         {
@@ -1730,15 +1629,15 @@
       ],
       "metrics_and_tradeoffs": {
         "typical_latency": "SVG 微交互约 30s（Gemini 3.1 Pro）；3,109 行 xhigh 等距 HTML 微缩景观约 10m 56s（Gemini 4 Neon）",
-        "typical_cost": "3DCodeBench 上 Gemini 3.1 Pro 约 $0.19/任务；单任务成本显著低于 Claude Opus 5.5（Code2Video-AA 上为 $3.08/任务）",
+        "typical_cost": "单次 3D/SVG 代码生成 API 成本极低（约 $0.20 级），显著低于同类旗舰模型单轮开销",
         "pros": [
-          "顶尖的空间几何与 3D 数学合成能力（Neon 在 Design Arena 3D 获 1472 Elo；3.1 Pro 在 3DCodeArena 获 1116 Elo #2）",
-          "强大的 I2V 视觉对齐能力（Gemini 4 Argon 在 Code2Video-Compass 综合排名 #4，平均分 4.600，0.921 ES，L-TVA 领先）",
-          "MotionGraphicsBench pass@1 达 63.0%（Gemini 4 Neon xhigh），且能生成整洁可扩展的零 JS 内联 SVG"
+          "擅长 3D 空间数学、Three.js/GLSL 实时着色器与 2.5D 等距微缩画布的零外链单文件直出",
+          "图生视频（I2V）与参考风格还原能力强，适合作为视觉原型的快速生成底座",
+          "能够生成结构整洁、零 JS 依赖的纯 SMIL 内联 SVG 动效，方便直接嵌入网页"
         ],
         "cons": [
-          "在 HyperFrames 2D 品牌动效 Elo 上落后于 Claude Opus 5.5（1536 Elo / 78.0%）和 GPT-6.3 Astra（Code2Video-AA 上 Argon 为 1259 Elo，Neon 约 1359 Elo）",
-          "缺乏浏览器截图反馈的单轮盲写可能导致多元素时序同步出现轻微偏差（3.1 Pro 在 MotionGraphicsBench 上为 33.0%）"
+          "复杂商业 2D 品牌排版与镜头节奏控制仍不如 Claude Opus + HyperFrames/Remotion 细腻",
+          "单轮盲写缺乏浏览器截图回看时，多元素复杂时序同步偶有偏移，需要补加截帧校验"
         ]
       },
       "summary": "代码驱动的 Gemini 管线，擅长生成高数学密度的单文件 Three.js/GLSL 世界、2.5D 等距 Canvas 微缩景观及零 JS 动画 SVG；相比耗时数小时的重型智能体循环，在空间 3D 几何与成本效益上更具优势。"
@@ -2086,146 +1985,6 @@
       "summary": "消费级 Gemini API Veo 3.1 Preview（2026年10月22日退役）的继任方案：将 Google ADK 的编剧-分镜-导演循环与 Gemini Omni 1.2 Flash 的 3-15s 原生音频生成、6 图一致性及有状态 Interactions API 编辑相结合。"
     },
     {
-      "pipeline_id": "multi_vibevideo_opus_astra_gemini_mcp",
-      "ecosystem": "multi_model",
-      "generation_paradigm": "code_driven",
-      "deployment_classification": "empirical_multi_model_deployment",
-      "collaborating_models": [
-        "Claude Opus 5.5",
-        "GPT-6 Astra",
-        "Gemini 3.8 Flash",
-        "Gemini 4 Argon"
-      ],
-      "role_handoff_map": [
-        {
-          "step": 1,
-          "stage": "Prompt 对齐的生产计划",
-          "model": "Claude Opus 5.5 (Claude Code) / GPT-6 Astra (Codex CLI)",
-          "responsibility": "通过 plan_production 将用户简报拆解为逐字引用的需求、有序节拍以及最小高风险预览目标。"
-        },
-        {
-          "step": 2,
-          "stage": "代码驱动预览与场景合成",
-          "model": "Claude Opus 5.5 / GPT-6 Astra",
-          "responsibility": "编写可编辑的 HTML/Canvas、WebGL/Three.js、Remotion、Manim 或 FFmpeg/TTS 源代码，并渲染最小预览片段。"
-        },
-        {
-          "step": 3,
-          "stage": "上下文外多模态音视频感知",
-          "model": "Gemini 3.8 Flash (MCP Perception Server)",
-          "responsibility": "运行隔离的短时音视频检查（describe_media、locate_event、inspect_segment、transcribe_speech、check_requirement），返回带归一化边界框的紧凑 SHA-256 绑定 Findings，避免编码器上下文膨胀。"
-        },
-        {
-          "step": 4,
-          "stage": "双时钟 Diff 验证与标准评判",
-          "model": "Claude Opus 5.5 / GPT-6 Astra + Gemini 3.8 Flash & Gemini 4 Argon",
-          "responsibility": "编码器修复代码并调用 compare_media(finding_id=...) 确认解决，运行 probe_media/submit_delivery；由 Gemini 3.8 Flash + Gemini 4 Argon 在 239 项 VibeVideoBench 任务上进行评估。"
-        }
-      ],
-      "title": "VibeVideoAgent：Opus / Astra 编程智能体 + 上下文外 Gemini 感知 MCP",
-      "author_or_org": "Kling-Keye (Xuanyu Zheng et al., arXiv:2611.34237)",
-      "maturity_tier": "research_and_production_verified",
-      "is_curated_showcase": true,
-      "source_urls": [
-        {
-          "label": "GitHub 仓库",
-          "url": "https://github.com/Kling-Keye/VibeVideoAgent",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "arXiv 论文 (2611.34237)",
-          "url": "https://arxiv.org/abs/2611.34237",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "SKILL.md 工作流规范",
-          "url": "https://github.com/Kling-Keye/VibeVideoAgent/blob/main/src/vibevideo_mcp/skills/vibevideo/SKILL.md",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "VibeVideoBench 论文",
-          "url": "https://arxiv.org/html/2610.35864v2",
-          "verified": true,
-          "method": "http_get_200"
-        }
-      ],
-      "primary_source_url": "https://github.com/Kling-Keye/VibeVideoAgent",
-      "tooling_stack": [
-        "Claude Code (Opus 5.5 / Sonnet 5.5)",
-        "Codex CLI (GPT-6 Astra)",
-        "Gemini 3.8 Flash / Gemini 4 Argon",
-        "VibeVideoAgent MCP (11 Tools)",
-        "PreToolUse Hook",
-        "Remotion / Manim / Three.js / HTML Canvas",
-        "FFmpeg & ffprobe"
-      ],
-      "stages": [
-        {
-          "step": 1,
-          "name": "需求对齐与风险优先规划",
-          "role": "规划器（Opus 5.5 / Astra）",
-          "input": "自然语言视频需求简报与可选参考资产",
-          "mechanism": "调用 plan_production 传入逐字 prompt_quote 需求、可观测模态声明、有序节拍及最高风险预览决策；PreToolUse 钩子会阻止编辑，直至 status(task_id) 激活该计划。",
-          "output": "锁定在 .vibevideo/runs/<task_id>/ 下的 task_id 计划"
-        },
-        {
-          "step": 2,
-          "name": "最小预览代码生成与渲染",
-          "role": "编码器（Opus 5.5 / Astra）",
-          "input": "经验证的生产计划与源代码",
-          "mechanism": "编写渲染器无关代码（Remotion、Manim、HTML/Canvas、Three.js 或 FFmpeg/TTS），并在投入全量组装前渲染定向预览片段。",
-          "output": "简短的预览 MP4 / 音频片段"
-        },
-        {
-          "step": 3,
-          "name": "隔离式 Gemini 多模态检查",
-          "role": "感知评审（Gemini 3.8 Flash MCP）",
-          "input": "选定媒体片段（<=256 帧，最高 16 fps）+ 需求 ID",
-          "mechanism": "Gemini 在编码器上下文之外通过 check_requirement、inspect_segment、locate_event 和 transcribe_speech 执行检查，返回绑定媒体 SHA-256、带归一化 [left, top, right, bottom] 边界框的紧凑时间戳 Findings。",
-          "output": "紧凑 JSON Findings（pass/fail/uncertain）"
-        },
-        {
-          "step": 4,
-          "name": "双时钟 Diff 修复与交付探测",
-          "role": "编码器 + 本地信号校验器",
-          "input": "Fail/uncertain Findings + 修改后的源码",
-          "mechanism": "编码器修补源码、重新渲染，并通过 compare_media(finding_id=...) 在完全相同的时刻验证修复效果。在调用 register_artifact 和 submit_delivery 前运行本地 probe_media（检查解码、重复帧、端点接缝、LUFS 响度）。",
-          "output": "经校验的最终 MP4 + 哈希绑定的交付清单"
-        }
-      ],
-      "qa_and_determinism_mechanisms": [
-        "PreToolUse 钩子阻止编码器直接读取原始 PNG/MP4 文件，强制所有媒体检查通过紧凑的 SHA-256 绑定 MCP Findings 进行",
-        "双时钟 compare_media(finding_id=...) 验证代码修改是否真正解决了先前的缺陷",
-        "本地离线 probe_media 检查流解码、重复/冻结帧、端点接缝、静音及 EBU R128 LUFS 响度",
-        "默认单任务护栏：40 次语义调用、8,192 采样帧、7,200s 音频预算"
-      ],
-      "prompt_templates": [
-        {
-          "label": "VibeVideoAgent 技能协议（步骤 1-5）",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "1. Ground the plan. Read the brief and identify supplied assets by project-relative path. Call plan_production before coding. Pass the original prompt, intended goal, deliverables, and ordered beats. Give each requirement an ID, a verbatim prompt_quote, an observable claim and the evidence modalities needed.\n3. Render and check the risky decision early. Call check_requirement with the planned requirement ID and stage=preview.\n4. Revise with evidence. For a failure, edit the source, render again, and use compare_media(finding_id=..., media=...) on the same region or event.\n5. Verify the encoded delivery. Run probe_media on the final file... Call register_artifact with the encoded video, editable files and replayable argv. Then call submit_delivery.",
-          "zh_note": "规范编码前的生产规划流程，要求先提取原始需求、资产路径与节拍并锁定任务计划。"
-        }
-      ],
-      "metrics_and_tradeoffs": {
-        "typical_latency": "每次 239 项任务的 VibeVideoBench 运行需数分钟；预览优先循环避免了全量渲染重写",
-        "typical_cost": "每项任务最多 40 次 Gemini 感知调用 + 编程底座 token（避免了上下文膨胀）",
-        "pros": [
-          "在 239 项 VibeVideoBench 任务上所有底座均取得实证提升：Opus 5.5 L3 Mean 4.03 -> 4.43（音画同步 +0.56：3.89 -> 4.45）；GPT-6 Astra L3 Mean 4.03 -> 4.27，L1 98.93% -> 99.51%",
-          "渲染器无关的 11 工具 MCP 在 Claude Code 和 Codex CLI 中表现完全一致",
-          "绝不会向感知端点泄露完整源代码或 .env 凭据（仅片段与问题离开本地机器）"
-        ],
-        "cons": [
-          "由于依赖 fcntl 文件锁，暂不原生支持 Windows（需要 Linux、macOS 或 WSL2）",
-          "需要支持原生 generateContent（含内联视频/音频与结构化输出）的外部 Gemini API 密钥"
-        ]
-      },
-      "summary": "经过实证的多模型部署方案（arXiv:2611.34237 + MIT 开源 MCP 服务器），在 239 项 VibeVideoBench 任务中将 Claude Opus 5.5 或 GPT-6 Astra 编程智能体与上下文外 Gemini 3.8 Flash 多模态感知相结合。"
-    },
-    {
       "pipeline_id": "multi_nakazakifam_opus_codex_gemini_hyperframes",
       "ecosystem": "multi_model",
       "generation_paradigm": "hybrid_multimodal",
@@ -2506,148 +2265,6 @@
       "summary": "T3 Code 中的实证三模型工作流：Claude Opus 作为主编排器，调度 Gemini 子智能体完成视频剪辑与格式调整，自行应用叠加图形，并将多平台浏览器上传委托给 Codex。"
     },
     {
-      "pipeline_id": "multi_code2video_opus_gemini_manim",
-      "ecosystem": "multi_model",
-      "generation_paradigm": "code_driven",
-      "deployment_classification": "empirical_multi_model_deployment",
-      "collaborating_models": [
-        "Claude Opus (Claude-4-Opus / Opus 4.1)",
-        "Gemini Pro (gemini-2.5-pro-preview-05-06)"
-      ],
-      "role_handoff_map": [
-        {
-          "step": 1,
-          "stage": "教学大纲与分镜",
-          "model": "Claude Opus (Planner)",
-          "responsibility": "将目标知识点与可选参考视觉扩展为渐进式 JSON 大纲（stage1.py）及每行 <=10 词的 Manim 分镜（stage2.py）。"
-        },
-        {
-          "step": 2,
-          "stage": "网格锚定 Manim 代码生成与 ScopeRefine",
-          "model": "Claude Opus (Coder)",
-          "responsibility": "并行合成锁定于 6x6 A1-F6 视觉锚点的分章节 Manim CE v0.19.0 代码（stage3.py），并通过 ScopeRefine 隔离编译/渲染错误。"
-        },
-        {
-          "step": 3,
-          "stage": "视觉锚点布局评审",
-          "model": "Gemini Pro (VLM Critic)",
-          "responsibility": "检查叠加 6x6 A1-F6 坐标网格的渲染关键帧（stage4.py），并将结构化 JSON 布局/遮挡/缩放修复返回给 Opus。"
-        },
-        {
-          "step": 4,
-          "stage": "美学（AES）与 TeachQuiz 验证",
-          "model": "Gemini Pro + Cross-Model Judge Panel",
-          "responsibility": "在 117 个 MMMC STEM 主题上对 5 维度美学与结构（AES）及上下文遗忘 TeachQuiz 进行评分。"
-        }
-      ],
-      "title": "Code2Video (ICML 2026)：Claude Opus 规划/编码器 + Gemini Pro 6×6 视觉锚点评审器",
-      "author_or_org": "Show Lab, NUS (Yanzhe Chen, Kevin Qinghong Lin, Mike Zheng Shou)",
-      "maturity_tier": "research_and_production_verified",
-      "is_curated_showcase": true,
-      "source_urls": [
-        {
-          "label": "GitHub Repo",
-          "url": "https://github.com/showlab/Code2Video",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "arXiv Paper (2510.01174)",
-          "url": "https://arxiv.org/abs/2510.01174",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Stage 3 Coder Prompt",
-          "url": "https://raw.githubusercontent.com/showlab/Code2Video/main/prompts/stage3.py",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Stage 4 Critic Prompt",
-          "url": "https://raw.githubusercontent.com/showlab/Code2Video/main/prompts/stage4.py",
-          "verified": true,
-          "method": "http_get_200"
-        }
-      ],
-      "primary_source_url": "https://github.com/showlab/Code2Video",
-      "tooling_stack": [
-        "Claude Opus (LLM API)",
-        "Gemini Pro (VLM Critic API)",
-        "Manim Community Edition v0.19.0",
-        "IconFinder / Icons8 Assets",
-        "ScopeRefine Engine",
-        "FFmpeg"
-      ],
-      "stages": [
-        {
-          "step": 1,
-          "name": "知识大纲与分镜扩展",
-          "role": "规划器（Claude Opus）",
-          "input": "STEM 知识点 + 可选参考图像",
-          "mechanism": "生成结构化 JSON 教学章节（stage1.py），并将其转换为与 Manim 动画步骤配对的同步讲稿台词（<=10 词）（stage2.py）。",
-          "output": "分章节分镜 JSON"
-        },
-        {
-          "step": 2,
-          "name": "并行章节代码生成与 ScopeRefine 调试",
-          "role": "编码器（Claude Opus）",
-          "input": "章节分镜 + TeachingScene 基类",
-          "mechanism": "严格使用 A1-F6 网格上的 place_at_grid / place_in_area 生成 Manim CE v0.19.0 代码（禁用 .to_edge()/.move_to()）；ScopeRefine 将语法/运行时错误定位至行 -> 块 -> 全局作用域。",
-          "output": "可执行 Manim Python 脚本 + 初始渲染帧"
-        },
-        {
-          "step": 3,
-          "name": "6x6 网格视觉锚点布局评审",
-          "role": "评审器（Gemini Pro VLM）",
-          "input": "叠加 6x6 A1-F6 网格的渲染关键帧 + 位置表",
-          "mechanism": "通过 stage4.py 评估对左侧讲义的遮挡、重叠公式/标签、画外裁切及网格利用率，返回严格的 JSON 修复指令。",
-          "output": "面向编码器的结构化 JSON 布局补丁"
-        },
-        {
-          "step": 4,
-          "name": "最终渲染与 TeachQuiz / AES 评估",
-          "role": "渲染器与双评估器",
-          "input": "修复后的 Manim 章节",
-          "mechanism": "将验证后的章节视频拼接为最终 MP4；跨布鲁姆分类法评估美学（AES）与上下文遗忘知识恢复（TeachQuiz）。",
-          "output": "经验证的教育 MP4 + AES / TeachQuiz 分数"
-        }
-      ],
-      "qa_and_determinism_mechanisms": [
-        "离散 6x6 视觉锚点网格（A1-F6）将像素空间 VLM 评审桥接至确定性 Manim 代码坐标（移除后布局 AES 从 74.2 降至 53.1，-21.1 pp）",
-        "ScopeRefine 隔离单章节编译与修复（移除它与并行合成会使成本/延迟增加 5.6x-9.7x 至 91-121+ 分钟）",
-        "上下文遗忘 TeachQuiz 防止 VLM 评审器凭借预训练记忆回答物理/数学测验"
-      ],
-      "prompt_templates": [
-        {
-          "label": "Stage 3 视觉锚点编码器 Prompt（Claude Opus）",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "2. Visual Anchor System (MANDATORY):\n- Use 6x6 grid system (A1-F6) for precise positioning.\n- Pay attention to the positioning of elements to avoid occlusions (e.g., labels and formulas).\n- All labels must be positioned within 1 grid unit of their corresponding objects\n3. POSITIONING METHODS:\n- Point example: self.place_at_grid(obj, 'B2', scale_factor=0.8)\n- Area example: self.place_in_area(obj, 'A1', 'C3', scale_factor=0.7)\n- NEVER use .to_edge(), .move_to(), or manual positioning!",
-          "zh_note": "强制编码器使用 6x6 视觉锚点网格定位元素，避免标签与公式遮挡。"
-        },
-        {
-          "label": "Stage 4 视觉锚点评审器 Prompt（Gemini Pro）",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "1. ANALYSIS REQUIREMENTS:\n- Analyze this Manim educational video ONLY for layout and spatial positioning issues.\n- Use the provided reference image for precise spatial analysis.\n- Focus on eliminating overlaps, obstructions, and optimizing grid space utilization.\n4. LAYOUT ASSESSMENT (Check ALL):\n- Obstruction: Animations blocking left-side lecture notes [ATTENTION]\n- Overlap: Animation elements (formulas, labels, shapes) overlapping\n- Off-screen: Elements cut off or outside visible area [ESPECIALLY for LONG LABEL]",
-          "zh_note": "指导 VLM 仅针对 Manim 视频的布局、遮挡与空间利用率进行精细审查。"
-        }
-      ],
-      "metrics_and_tradeoffs": {
-        "typical_latency": "并行章节合成（约 10-20m，若无 ScopeRefine 则需 91-121+ 分钟）",
-        "typical_cost": "通过 ScopeRefine 隔离降低 5.6x-9.7x 修复 token/算力开销",
-        "pros": [
-          "官方 README 明确将 Claude Opus（最佳 Manim 代码质量）与 Gemini Pro（最佳 VLM 布局/美学评审）配对",
-          "在 117 个 MMMC 主题上取得显著同行评审提升：AES 37.8 -> 87.9（+50.1 pp），TeachQuiz 40.0 -> 86.0（+46.0 pp）",
-          "多步布鲁姆推理准确率跃升 +54.0 pp（28.0 -> 82.0）"
-        ],
-        "cons": [
-          "仅限于 Manim 教育解说视频，而非商业 HTML/Remotion/3D 品牌影片",
-          "依赖 LaTeX + IconFinder/Icons8 外部资产"
-        ]
-      },
-      "summary": "ICML 2026 三智能体基准与生产系统，明确将 Claude Opus（规划器 + ScopeRefine 编码器）与 Gemini Pro（6x6 视觉锚点 VLM 评审器）配对，相比单次代码生成实现 +46 至 +50 pp 的提升。"
-    },
-    {
       "pipeline_id": "multi_remotion_playbook_gemini_claude_codex",
       "ecosystem": "multi_model",
       "generation_paradigm": "hybrid_multimodal",
@@ -2790,6 +2407,281 @@
         ]
       },
       "summary": "可复现的开源管线，将 Gemini 的原生视频解析精度与 Claude Code（Opus）或 Codex 的 Remotion 执行及静帧校验相结合，可在约 15 分钟内复刻并重塑品牌动态图形视频。"
+    },
+    {
+      "pipeline_id": "multi_m2m_canghe_cross_model_routing",
+      "ecosystem": "multi_model",
+      "generation_paradigm": "hybrid_multimodal",
+      "deployment_classification": "documented_cross_model_routing_pattern",
+      "collaborating_models": [
+        "Claude Opus 5.5 / Fable 5.2",
+        "GPT-6.3 Astra (Codex)",
+        "Gemini 4 Neon / Gemini 4 Argon",
+        "TypeSafe Jev (jev-1.13.0)"
+      ],
+      "role_handoff_map": [
+        {
+          "step": 1,
+          "stage": "意图、脚本与设计共识",
+          "model": "Claude Opus 5.5 / Fable 5.2 + Gemini 4 Neon (second opinion)",
+          "responsibility": "负责整体叙事/UI 审美、前端构图及执行前的方案共识（Opus+Neon 或 Fable+Neon）。"
+        },
+        {
+          "step": 2,
+          "stage": "3D 几何、物理与持久化视频执行",
+          "model": "GPT-6.3 Astra (Codex CLI / SDK 0.177.1)",
+          "responsibility": "处理 Blender bpy、3D 世界、游戏/物理渲染以及音画同步剪辑（或在中文多模型链路中负责封面/主题提取）。"
+        },
+        {
+          "step": 3,
+          "stage": "原生视频逆向工程与成对评判",
+          "model": "Gemini 4 Neon / Gemini 4 Argon",
+          "responsibility": "从参考片段反推运镜与动作规范（Antigravity + Colab），并作为独立视频审片裁判核验成片质量。"
+        },
+        {
+          "step": 4,
+          "stage": "独立强类型门控与统一 CLI 网关",
+          "model": "TypeSafe Jev (jev-1.13.0) + LiteLLM / Carry-On Folder",
+          "responsibility": "强制执行跨提供商强类型评审门控（Math-To-Manim），同时 LiteLLM（/model）与共享 CLAUDE.md/AGENTS.md 文件夹支持无缝切换。"
+        }
+      ],
+      "title": "跨模型角色路由与独立门控（Math-To-Manim 多隔离区 + Orca/Voxyz/LiteLLM）",
+      "author_or_org": "HarleyCoops/Math-To-Manim + @canghe + @davepoon + @Voxyz_ai + @swordBluesy",
+      "maturity_tier": "production_verified",
+      "is_curated_showcase": true,
+      "source_urls": [
+        {
+          "label": "Math-To-Manim GitHub",
+          "url": "https://github.com/HarleyCoops/Math-To-Manim",
+          "verified": true,
+          "method": "http_get_200"
+        },
+        {
+          "label": "M2M Astra+Jev Docs",
+          "url": "https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/ASTRA_PIPELINE.md",
+          "verified": true,
+          "method": "http_get_200"
+        },
+        {
+          "label": "M2M Jev Gate Contract",
+          "url": "https://github.com/HarleyCoops/Math-To-Manim/blob/main/docs/JEV.md",
+          "verified": true,
+          "method": "http_get_200"
+        },
+        {
+          "label": "X @canghe 5-Model Video Team",
+          "url": "https://x.com/canghe/status/2129623487350521893",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "X @davepoon Role Split",
+          "url": "https://x.com/davepoon/status/2131730100626592183",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "X @Voxyz_ai Coordinator Skill",
+          "url": "https://x.com/Voxyz_ai/status/2125261912791191695",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "X @swordBluesy LiteLLM Switch",
+          "url": "https://x.com/swordBluesy/status/2129062409922867313",
+          "verified": true,
+          "method": "x_search_citation"
+        },
+        {
+          "label": "LiteLLM Blog",
+          "url": "https://docs.litellm.ai/blog/gemini-4-neon-claude-code-codex",
+          "verified": true,
+          "method": "http_get_200"
+        }
+      ],
+      "primary_source_url": "https://github.com/HarleyCoops/Math-To-Manim",
+      "tooling_stack": [
+        "Math-To-Manim (src/astra, src/mythos, src/neon, src/studio)",
+        "TypeSafe Jev (jev-1.13.0)",
+        "LiteLLM CLI Gateway",
+        "Carry-On Folder (CLAUDE.md + AGENTS.md + skills/)",
+        "Orca Bot / Coordinator Skill",
+        "Blender EEVEE + Manim + Antigravity"
+      ],
+      "stages": [
+        {
+          "step": 1,
+          "name": "共享项目状态与网关路由",
+          "role": "路由器（LiteLLM / Carry-On Folder / 协调器）",
+          "input": "包含 CLAUDE.md、AGENTS.md、skills/ 与媒体资产的统一项目目录",
+          "mechanism": "LiteLLM（lite claude / lite codex /model）或共享 Carry-On Folder 使 Claude Opus、GPT-6.3 Astra 和 Gemini 4 Neon 无需重复解释规则即可基于完全相同的项目状态协同工作。",
+          "output": "零摩擦跨模型工作区"
+        },
+        {
+          "step": 2,
+          "name": "领域专精合成",
+          "role": "Opus/Fable（UI/叙事）+ Astra（3D/Blender/音视频）+ Neon（运镜/视频/文案）",
+          "input": "特定任务子简报",
+          "mechanism": "将 2D 排版与编辑级 UI 路由至 Opus/Fable，将 3D/Blender/游戏场景路由至 GPT-6.3 Astra，并将参考视频运镜逆向工程或旁白脚本路由至 Gemini 4 Neon。",
+          "output": "专精代码、3D 场景、脚本与资产"
+        },
+        {
+          "step": 3,
+          "name": "跨提供商对抗门控",
+          "role": "独立评审器（Jev / Argon / Neon）",
+          "input": "带 SHA-256 哈希的候选产物 + 渲染帧",
+          "mechanism": "用与生成端不同的模型家族做独立审片门控（例如让独立审片模型打分过线后才放行渲染），避免单模型自编自审的盲区。",
+          "output": "强类型 PASS/REVISE/RETHINK 裁决与修复路由"
+        }
+      ],
+      "qa_and_determinism_mechanisms": [
+        "Math-To-Manim 中的严格跨隔离区隔离（tests/test_silo_boundaries.py）可防止静默模型回退",
+        "SHA-256 产物哈希将每次 Jev 门控决策绑定至不可变的简报/分镜/场景/MP4 输入",
+        "将繁重的视频剪辑任务从 Claude Max（13.58M tokens）卸载至 Gemini（4.61M tokens）时，Carry-On Folder 模式可节省约 66% 的 Token 消耗"
+      ],
+      "prompt_templates": [
+        {
+          "label": "@Voxyz_ai 跨模型协调器启动指令",
+          "provenance": "VERBATIM_EXCERPT",
+          "text": "You are the coordinator for this run. Goal: <what done means, and the check that proves it>. Run directory: ../<project>-fleet",
+          "zh_note": "定义跨模型协调器的运行目录、完成标准与验证条件，用于统筹多模型协同执行。"
+        }
+      ],
+      "metrics_and_tradeoffs": {
+        "typical_latency": "视任务而定；将剪辑卸载至 Neon/Astra 可避免单一提供商的速率限制卡顿",
+        "typical_cost": "实测同一 7 文件视频剪辑任务：全用 Claude 消耗 13.58M tokens，将粗剪分流给 Gemini 后降至 4.61M tokens（节省约 66%）",
+        "pros": [
+          "汇聚各家之长（Opus 的 UI 审美、Astra 的 3D 与原生音视频能力、Neon 的视频参考解析与成本效益）",
+          "通过独立的跨家族评判器（Jev、Gemini 4 Argon）消除自评偏差"
+        ],
+        "cons": [
+          "需要管理多个提供商的凭证、CLI 版本与配额层级",
+          "若无编排器或 MCP 桥接，手动交接会引入上下文切换摩擦"
+        ]
+      },
+      "summary": "有据可查的跨模型路由与验证架构，融合了 Math-To-Manim 的 Astra+Jev+Mythos+Neon+Studio 多隔离区引擎，以及跨 Opus、Astra 和 Neon 的实践者角色路由。"
+    },
+    {
+      "pipeline_id": "multi_cc_codex_mcp_superpowers_bridge",
+      "ecosystem": "multi_model",
+      "generation_paradigm": "hybrid_multimodal",
+      "deployment_classification": "documented_cross_model_routing_pattern",
+      "collaborating_models": [
+        "Claude Code (Claude Opus 5.5)",
+        "Codex Subagent (GPT-6.3 Astra)",
+        "Gemini CLI / TwelveLabs / Replicate / ElevenLabs"
+      ],
+      "role_handoff_map": [
+        {
+          "step": 1,
+          "stage": "Claude Code 主会话与 Codex MCP 委派",
+          "model": "Claude Opus 5.5 -> GPT-6.3 Astra (via codex_task / codex_task_group)",
+          "responsibility": "Claude Code 通过无守护进程 stdio MCP（xuio/claude-code-codex-subagents）调用 GPT-6.3 Astra（默认模型），执行并行对抗性评审或繁重的 3D/Blender 子任务。"
+        },
+        {
+          "step": 2,
+          "stage": "便携式跨智能体视频工作室技能",
+          "model": "Claude Code / Codex / Gemini CLI",
+          "responsibility": "共享的 Agent Skills（DojoCodingLabs/remotion-superpowers、LobzyJay/motion-design-with-claude-and-codex、qualixar/brief2mp4）在 Claude Code、Codex（Astra）和 Gemini CLI 中以完全一致的方式运行。"
+        },
+        {
+          "step": 3,
+          "stage": "媒体生成与感知评审 MCP",
+          "model": "ElevenLabs + Replicate (Veo 3.1/Kling/Seedance) + TwelveLabs / Blender MCP",
+          "responsibility": "向编程编排器回传 TTS 旁白、AI 视频片段、Blender 实时场景以及带时间戳的音视频评审循环。"
+        }
+      ],
+      "title": "跨 CLI MCP 子智能体与便携式视频工作室桥接（Codex-Subagents + Remotion Superpowers + Motion-Design Skills）",
+      "author_or_org": "xuio + DojoCodingLabs + LobzyJay + qualixar",
+      "maturity_tier": "community_production",
+      "is_curated_showcase": true,
+      "source_urls": [
+        {
+          "label": "claude-code-codex-subagents",
+          "url": "https://github.com/xuio/claude-code-codex-subagents",
+          "verified": true,
+          "method": "http_get_200"
+        },
+        {
+          "label": "remotion-superpowers",
+          "url": "https://github.com/DojoCodingLabs/remotion-superpowers",
+          "verified": true,
+          "method": "http_get_200"
+        },
+        {
+          "label": "motion-design-with-claude-and-codex",
+          "url": "https://github.com/LobzyJay/motion-design-with-claude-and-codex",
+          "verified": true,
+          "method": "http_get_200"
+        },
+        {
+          "label": "brief2mp4",
+          "url": "https://github.com/qualixar/brief2mp4",
+          "verified": true,
+          "method": "http_get_200"
+        }
+      ],
+      "primary_source_url": "https://github.com/DojoCodingLabs/remotion-superpowers",
+      "tooling_stack": [
+        "Claude Code",
+        "Codex CLI (GPT-6.3 Astra)",
+        "Gemini CLI",
+        "Daemonless Codex MCP (codex_task)",
+        "Remotion Superpowers (15 Skills, 5 MCPs)",
+        "Blender Lab MCP & After Effects MCP",
+        "brief2mp4"
+      ],
+      "stages": [
+        {
+          "step": 1,
+          "name": "跨智能体 MCP 与技能配置",
+          "role": "环境编排器",
+          "input": "项目仓库 + API/订阅凭证",
+          "mechanism": "将便携式 Agent Skills 安装至 .claude/skills/、.agents/skills/ 和 Gemini CLI 扩展中，并配置暴露 codex_task / codex_task_group / codex_followup 的无守护进程 Codex stdio MCP。",
+          "output": "统一的多智能体技能与 MCP 运行时"
+        },
+        {
+          "step": 2,
+          "name": "并行资产、脚本与场景合成",
+          "role": "Opus + Astra 子智能体 + 媒体 MCP",
+          "input": "提示词或 BRIEF.md",
+          "mechanism": "主智能体协调旁白/音乐/B-roll 生成（ElevenLabs、Veo 3.1/Replicate、Pexels），同时将 Blender/After Effects 或 Remotion 合成子任务委派给 Astra/Claude。",
+          "output": "组装完成的 Remotion/HTML/Blender 项目"
+        },
+        {
+          "step": 3,
+          "name": "对抗性评审与最终 MP4 验证",
+          "role": "Codex Astra 评审器 + 工作室评审循环",
+          "input": "渲染 MP4 + 源码 Diff",
+          "mechanism": "在最终导出前运行只读 Codex 对抗性评审及带时间戳的音视频评审（/review-video 或 brief2mp4 REPORT.md 逐行核查）。",
+          "output": "经验证的 final.mp4 + REPORT.md"
+        }
+      ],
+      "qa_and_determinism_mechanisms": [
+        "默认只读的 Codex MCP 沙箱（--sandbox read-only）可防止对抗性代码/时间轴评审期间发生子智能体冲突",
+        "brief2mp4 强制执行 frame=f(t) 确定性，并生成逐项核对简报需求的测量支撑 REPORT.md",
+        "便携式 Agent Skills 在 Claude Code 与 Astra 间以完全一致的方式标准化了 12 条动画原则、缓动分类及 Blender/AE MCP 契约"
+      ],
+      "prompt_templates": [
+        {
+          "label": "Remotion Superpowers 全栈工作室斜杠命令",
+          "provenance": "VERBATIM_EXCERPT",
+          "text": "/create-video \"30-second promo for a coffee shop: drone shot of the city, warm voiceover, upbeat background track, animated menu callouts, and word-by-word captions\"",
+          "zh_note": "演示通过单条斜杠命令生成包含航拍、配音、配乐、动态菜单与逐词字幕的 30 秒宣传视频。"
+        }
+      ],
+      "metrics_and_tradeoffs": {
+        "typical_latency": "短片宣传片约数分钟；随外部 Replicate/Blender 渲染规模而变化",
+        "typical_cost": "基于订阅的 Claude/Codex/Gemini CLI + 可选 Replicate/ElevenLabs API 用量",
+        "pros": [
+          "零供应商锁定：同一套技能与简报契约可在 Claude Opus、GPT-6.3 Astra 和 Gemini CLI 间通用",
+          "无守护进程 MCP 允许 Claude Opus 在单个终端会话内原生调用 GPT-6.3 Astra"
+        ],
+        "cons": [
+          "配置多个外部 MCP 密钥（ElevenLabs、Replicate、TwelveLabs、Blender/AE）会增加初始设置复杂度"
+        ]
+      },
+      "summary": "有据可查的跨 CLI MCP 与 Agent Skills 基础设施，使 Claude Code（Opus）能够通过无守护进程的 MCP 原生调用 GPT-6.3 Astra 子智能体，并在 Claude、Codex 与 Gemini CLI 间共享便携式 Remotion、Blender、After Effects 及 brief2mp4 管线。"
     }
   ],
   "all_pipelines": [
@@ -3892,12 +3784,6 @@
           "method": "http_get_200"
         },
         {
-          "label": "Artificial Analysis Code2Video-AA",
-          "url": "https://artificialanalysis.ai/evaluations/code2video-aa",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
           "label": "HeyGen Code2Video Bench 研究",
           "url": "https://www.heygen.com/research/introducing-code2video-benchmark",
           "verified": true,
@@ -3918,12 +3804,6 @@
         {
           "label": "X 逆向视频与 3D (@Y0urDumble)",
           "url": "https://x.com/Y0urDumble/status/2119023461267833047",
-          "verified": true,
-          "method": "x_search_citation"
-        },
-        {
-          "label": "X Code2Video-AA 发布 (@ArtificialAnlys)",
-          "url": "https://x.com/ArtificialAnlys/status/2114845067026571365",
           "verified": true,
           "method": "x_search_citation"
         }
@@ -3997,11 +3877,11 @@
       ],
       "metrics_and_tradeoffs": {
         "typical_latency": "单轮 AA 渲染极快；全自主多智能体精修端到端耗时约 4.5 小时至 5 小时 28 分钟；8 秒基准片段本地渲染约 8.2 秒",
-        "typical_cost": "Code2Video-AA 单轮 Opus 5.5 (Max)：1536 Elo，约 $3.08/任务（排名第 1，Sonnet 5.5 以 1443 Elo 居第 2）；HeyGen v1：1585 Elo；自主 3 轮多智能体精修 API 成本约 $90；Apache 2.0 核心框架免费",
+        "typical_cost": "Apache-2.0 核心框架免费；单轮短片 API 约 $3/条，4 子智能体 3 轮全自主精修约 $90",
         "pros": [
-          "Apache 2.0 开源协议，无团队规模限制费，且零 React 构建步骤",
-          "领跑商用 2D 动态视频基准测试（Code2Video-AA 1536 Elo、HeyGen v1 1585 Elo、Compass 平均排名 1.07）",
-          "智能体原生 Studio + /reverse-any-video + frame.md 实现人机无缝协同编辑"
+          "Apache-2.0 开源协议，无商业团队席位费，且零 React 编译构建步骤",
+          "极适合 2D 商业宣传片、品牌动效与数据卡片演示，排版质感稳定",
+          "配套可视化 HyperFrames Studio + /reverse-any-video + frame.md，支持人机协同精修"
         ],
         "cons": [
           "高强度的多轮自主 Opus 5.5/Sonnet 5.5 运行会消耗大量 Token（单轮 $3.08 至多轮约 $90）",
@@ -4009,115 +3889,7 @@
           "仍局限于 2D/WebGL 代码图形，无法生成写实实拍画面"
         ]
       },
-      "summary": "2026 年领先的智能体原生 HTML+GSAP 视频管线。彻底省去 React 构建开销，凭借 Claude Opus 5.5 登顶 Code2Video-AA（1536 Elo）与 HeyGen v1（1585 Elo），并可扩展为“拆解 -> 分镜 -> 构建 -> P0 审校”四子智能体自主制作团队。"
-    },
-    {
-      "pipeline_id": "claude_code2video_triagent_manim",
-      "ecosystem": "claude",
-      "generation_paradigm": "code_driven",
-      "title": "ShowLab Code2Video 三智能体架构 (Planner-Coder-Critic + Visual Anchor + ScopeRefine)",
-      "author_or_org": "Show Lab @ National University of Singapore (ICML 2026, arXiv:2510.01174)",
-      "maturity_tier": "academic_proven",
-      "is_curated_showcase": true,
-      "source_urls": [
-        {
-          "label": "showlab/Code2Video GitHub",
-          "url": "https://github.com/showlab/Code2Video",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Code2Video 论文 (arXiv:2510.01174)",
-          "url": "https://arxiv.org/abs/2510.01174",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "X 论文解读 (@_akhaliq)",
-          "url": "https://x.com/_akhaliq/status/1974189217304780863",
-          "verified": true,
-          "method": "x_search_citation"
-        }
-      ],
-      "primary_source_url": "https://github.com/showlab/Code2Video",
-      "tooling_stack": [
-        "Claude Opus 4.1 / 4 / 5.5",
-        "Gemini 2.5 Pro (VLM Critic)",
-        "Manim CE v0.19.0",
-        "LaTeX",
-        "IconFinder API",
-        "Python",
-        "FFmpeg"
-      ],
-      "stages": [
-        {
-          "step": 1,
-          "name": "教学大纲与分镜扩展",
-          "role": "Planner (阶段 1 & 2)",
-          "input": "STEM 知识点（如线性变换、贝叶斯定理）+ 可选参考图像",
-          "mechanism": "将概念扩展为渐进式 JSON 章节，强制 <=10 词的讲义文本与视觉动画步骤 1:1 配对，锁定 #000000 背景高对比度十六进制色板，并通过 IconFinder 检索所需的真实图标资产。",
-          "output": "结构化分镜 JSON + 缓存的视觉资产路径"
-        },
-        {
-          "step": 2,
-          "name": "并行作用域 Manim 合成与 ScopeRefine 调试",
-          "role": "Coder (阶段 3 + ScopeRefine)",
-          "input": "分镜章节 + 带有 6x6 网格 API 的 TeachingScene 基类",
-          "mechanism": "按章节作用域并行合成 Manim CE v0.19.0 场景；遇到运行时或 LaTeX 报错时，ScopeRefine 分层隔离修复（行级 -> 块级 -> 全局级），而非重新生成整份脚本。",
-          "output": "编译无误的各章节 MP4 渲染结果"
-        },
-        {
-          "step": 3,
-          "name": "视觉锚点网格布局评审与优化",
-          "role": "Critic (阶段 4 + VLM)",
-          "input": "叠加了离散 6x6 网格（A1-F6）的章节渲染视频帧",
-          "mechanism": "VLM Critic 检查画面是否存在讲义遮挡、公式重叠、超屏裁剪及遗漏 FadeOut 清理等问题，并输出引用精确网格坐标（place_at_grid / place_in_area）的结构化 JSON 修复指令。",
-          "output": "空间对齐的 Manim 视频章节"
-        },
-        {
-          "step": 4,
-          "name": "美学与知识迁移双重验证",
-          "role": "Evaluator (AES + TeachQuiz)",
-          "input": "拼接完成的最终教学视频",
-          "mechanism": "评估 5 维度美学与结构质量（AES）及 TeachQuiz（在 VLM 学生观看视频并回答布鲁姆分层记忆/概念/多步选择题之前，先对其进行上下文遗忘处理）。",
-          "output": "经过验证的 STEM 科普 MP4 + AES / TeachQuiz 评分"
-        }
-      ],
-      "qa_and_determinism_mechanisms": [
-        "6x6 离散视觉锚点网格（A1-F6）配合 place_at_grid() 与 place_in_area()，禁止自由浮动的 .to_edge()/.move_to() 导致重叠",
-        "ScopeRefine 分层报错回溯修复，防止全文件截断并将修复成本降低 5.6x-9.7x",
-        "严格的 TeachingScene 基类保持左侧讲义位置与字号静态不变，仅通过颜色变化进行强调",
-        "TeachQuiz 遗忘评估验证真实的知识迁移效果，而非仅关注代码编译通过率"
-      ],
-      "prompt_templates": [
-        {
-          "label": "Code2Video 阶段 3 视觉锚点 Coder 提示词",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "You are an expert Manim animator using Manim Community Edition v0.19.0. Visual Anchor System (MANDATORY): Use 6x6 grid system (A1-F6) for precise positioning. Pay attention to the positioning of elements to avoid occlusions (e.g., labels and formulas). All labels must be positioned within 1 grid unit of their corresponding objects. Point example: self.place_at_grid(obj, 'B2', scale_factor=0.8). Area example: self.place_in_area(obj, 'A1', 'C3', scale_factor=0.7). NEVER use .to_edge(), .move_to(), or manual positioning!",
-          "zh_note": "指导 Manim 编码智能体使用 6x6 视觉锚点网格精确定位元素，防止标签与公式遮挡。"
-        },
-        {
-          "label": "Code2Video 阶段 4 Critic 布局反馈提示词",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "Analyze this Manim educational video ONLY for layout and spatial positioning issues. Use the provided reference image for precise spatial analysis. Check ALL: Obstruction (animations blocking left-side lecture notes), Overlap, Off-screen (elements cut off), Grid violations, FadeOut cleanup. Provide specific grid coordinates in solutions. List up to 3 layout problems that most affect the visual experience!",
-          "zh_note": "指示审校智能体仅基于参考图排查 Manim 视频的遮挡、重叠、越界及网格违规等布局问题。"
-        }
-      ],
-      "metrics_and_tradeoffs": {
-        "typical_latency": "并行作用域执行使合成耗时保持可控；若禁用 ScopeRefine 与并行合成，算力与时间开销将增加 5.6x-9.7x（单条视频达 91-121+ 分钟）",
-        "typical_cost": "跨 4 个阶段的中高负载多智能体 LLM + Gemini 2.5 Pro VLM 审校调用",
-        "pros": [
-          "在 MMMC（117 个主题）上将 Claude Opus 4.1 从直接生成的 AES 37.8 / TeachQuiz 40.0 提升至 AES 87.9（+50.1 pp）/ TeachQuiz 86.0（+46.0 pp，相对提升 +115.0%）",
-          "仅视觉锚点提示（Visual Anchor Prompting）一项即可为布局 AES 贡献 +21.1 pp（53.1 -> 74.2）",
-          "多步布鲁姆推理任务得分提升 +54.0 pp（28.0 -> 82.0）"
-        ],
-        "cons": [
-          "专一绑定 Manim CE 教学科普视频，不适用于商业 React/HTML 动效或音频节拍同步",
-          "需要完整安装 Manim CE v0.19.0 与 LaTeX 环境",
-          "TeachQuiz 上下文遗忘评估无法评测开放式品牌宣传片或 UI 演示视频"
-        ]
-      },
-      "summary": "ICML 2026 学术基准与三智能体架构，证实将生成过程拆解为 Planner、ScopeRefine Coder 与 6x6 视觉锚点 VLM Critic，相比裸奔单轮 Claude 生成可带来 +46.0 至 +50.1 个百分点的提升。"
+      "summary": "智能体原生 HTML+GSAP 开源视频引擎，省去 React 编译步骤，适合用 Claude Opus 5.5 组建「拆解 -> 分镜 -> 构建 -> P0 审校」四子智能体团队批量制作商业宣传片。"
     },
     {
       "pipeline_id": "claude_deterministic_playwright_l1_l6",
@@ -4149,12 +3921,6 @@
         {
           "label": "Inference Startup Explainer Prompt (@deedydas via Awesome Opus 5.5)",
           "url": "https://github.com/yihui-dev/awesome-opus5-5-videos/blob/main/prompts/deedydas-252537.md",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "CodeV Hybrid Proxy+Diffusion (arXiv:2612.07890)",
-          "url": "https://arxiv.org/abs/2612.07890",
           "verified": true,
           "method": "http_get_200"
         }
@@ -4250,8 +4016,8 @@
       "pipeline_id": "claude_manim_mcp_ritl",
       "ecosystem": "claude",
       "generation_paradigm": "code_driven",
-      "title": "Manim CE MCP 与错误定向 RITL-DOC 管线（manim-mcp-server + manimator + ManiBench）",
-      "author_or_org": "Community MCP & Academic Manim Ecosystem (abhiemj / HyperCluster-Tech / ManiBench / ManimTrainer)",
+      "title": "Manim CE MCP 服务与错误定向自动修复管线（manim-mcp-server + manimator）",
+      "author_or_org": "开源 Manim MCP 社区 (abhiemj / HyperCluster-Tech)",
       "maturity_tier": "open_source_standard",
       "is_curated_showcase": false,
       "source_urls": [
@@ -4264,24 +4030,6 @@
         {
           "label": "HyperCluster-Tech/manimator GitHub",
           "url": "https://github.com/HyperCluster-Tech/manimator",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "ManiBench (arXiv:2603.13251)",
-          "url": "https://arxiv.org/abs/2603.13251",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "ManimTrainer / ManimAgent (arXiv:2604.18364)",
-          "url": "https://arxiv.org/abs/2604.18364",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "TheoremExplainBench (arXiv:2502.19400)",
-          "url": "https://arxiv.org/abs/2502.19400",
           "verified": true,
           "method": "http_get_200"
         }
@@ -4326,7 +4074,7 @@
           "name": "高分辨率渲染与因果对齐审计",
           "role": "制片人",
           "input": "已验证的 Scene 脚本",
-          "mechanism": "执行 -qh 生产级渲染及可选 TTS/字幕合并，对照 ManiBench 检查必需视觉事件的对齐情况。",
+          "mechanism": "执行 -qh 生产级渲染及可选 TTS/字幕合并，并核对关键公式与动画事件的时序对齐。",
           "output": "1080p STEM 科普解说 MP4"
         }
       ],
@@ -4360,8 +4108,8 @@
         ],
         "cons": [
           "本地依赖链较重（TeX Live/MiKTeX + Cairo + FFmpeg）",
-          "在无 RITL 反馈时，L4+ 多概念 Manim 任务的原始通过率仍会降至约 33%（ManiBench）",
-          "对现代 SaaS 品牌宣传片或动态 UI 动效的美学契合度较弱"
+          "复杂多概念数学动画若无渲染报错回环，一次写对的成功率较低",
+          "偏数学与 STEM 科普风格，不适合现代 SaaS 品牌广告或 UI 动效"
         ]
       },
       "summary": "专为 STEM 动画设计的管线，通过 MCP 将 Claude 接入沙盒化 Manim CE 执行环境，利用 AST VCER 检查消除 ManimGL 版本幻觉，并通过定向 RITL-DOC 反馈避免 RAG 上下文膨胀。"
@@ -4373,7 +4121,7 @@
       "title": "Anthropic Claude Motion 与跨框架 Motion Harness / Blender MCP",
       "author_or_org": "Anthropic (Claude Motion) & @motion_so / @aimusheng / ahujasid",
       "maturity_tier": "saas_embedded",
-      "is_curated_showcase": false,
+      "is_curated_showcase": true,
       "source_urls": [
         {
           "label": "Anthropic Claude Motion Official Blog",
@@ -4468,7 +4216,7 @@
         }
       ],
       "metrics_and_tradeoffs": {
-        "typical_latency": "Claude Motion Artifacts 仅需数秒至数分钟；3D/Three.js 基准测试显示复杂场景下 Fable 5.2 约需 1h 30m，GPT-6.3 Astra 需 36m",
+        "typical_latency": "Claude Motion Artifacts 仅需数秒至数分钟；复杂 3D/Three.js 场景实测 Fable 5.2 约 1h 30m，对比 GPT-6.3 Astra 仅需 36m",
         "typical_cost": "Claude Motion 包含在 Team/Enterprise 订阅中；API 3D 任务（Three.js 玻璃泳池）显示 Fable 5.2 约 $38.15，GPT-6.3 Astra 约 $12.47（成本与耗时差距约 3 倍）",
         "pros": [
           "Claude Motion Artifacts 无需本地安装，支持直接导出 MP4 并与 NLE/GenAI 生态无缝衔接",
@@ -4476,8 +4224,8 @@
           "Blender MCP 结合 Poly Haven 集成，加速低多边形布景与转台原型制作"
         ],
         "cons": [
-          "Claude Motion 无法访问本地 git 仓库、自定义 FFmpeg 滤镜或私有字体",
-          "3DCodeBench 与创作者基准测试显示，Claude 在 3D 空间几何 Elo（Opus 4.7 977 Elo vs GPT-5.5 1135 / Gemini 3.1 Pro 1116）及 3D 成本/速度（Fable 5.2 慢/贵 3 倍）上落后于 GPT-6.3 Astra 与 Gemini 3.1 Pro"
+          "Claude Motion 运行在云端沙盒，无法访问本地 git 仓库、自定义 FFmpeg 滤镜或私有字体",
+          "复杂 3D 空间建模与物理场景不是 Claude 强项（同题 Three.js 场景耗时与成本约为 GPT-6.3 Astra 的 3 倍），建议 3D 环节交给 Astra 或 Blender MCP"
         ]
       },
       "summary": "涵盖 Anthropic 原生浏览器端 Claude Motion（2026 年 10 月）及跨框架 Motion/Blender MCP 测试框架，重点展现 Claude 的解说视频工艺及其与 GPT-6.3 Astra 在 3D 速度/成本上的实证权衡。"
@@ -4500,24 +4248,6 @@
         {
           "label": "Gemini 4 Neon Builders Showcase",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-neon-builders/",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "MotionGraphicsBench (arXiv:2611.10592)",
-          "url": "https://arxiv.org/abs/2611.10592",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Code2Video-Compass (arXiv:2610.28416)",
-          "url": "https://arxiv.org/abs/2610.28416",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "3DCodeBench (arXiv:2606.01057)",
-          "url": "https://arxiv.org/abs/2606.01057",
           "verified": true,
           "method": "http_get_200"
         },
@@ -4582,7 +4312,7 @@
         "零外部资源的单文件 HTML 约束消除了字体/CDN 竞态条件与 CORS 跨域失败",
         "首帧即刻渲染要求避免了需要点击启动的黑屏问题",
         "显式的四段式 SVG 框架（用途 + 视觉风格 + 运动物理 + 技术约束）防止模型泛化猜测",
-        "基准测试验证的空间 3D 几何实力（Gemini 3.1 Pro 在 3DCodeArena 获 1116 Elo 排名 #2；Gemini 4 Neon 在 Design Arena 3D 获 1472 Elo）"
+        "实测支持零外部依赖单文件 HTML/Canvas/SVG/Three.js 一次直出"
       ],
       "prompt_templates": [
         {
@@ -4600,15 +4330,15 @@
       ],
       "metrics_and_tradeoffs": {
         "typical_latency": "SVG 微交互约 30s（Gemini 3.1 Pro）；3,109 行 xhigh 等距 HTML 微缩景观约 10m 56s（Gemini 4 Neon）",
-        "typical_cost": "3DCodeBench 上 Gemini 3.1 Pro 约 $0.19/任务；单任务成本显著低于 Claude Opus 5.5（Code2Video-AA 上为 $3.08/任务）",
+        "typical_cost": "单次 3D/SVG 代码生成 API 成本极低（约 $0.20 级），显著低于同类旗舰模型单轮开销",
         "pros": [
-          "顶尖的空间几何与 3D 数学合成能力（Neon 在 Design Arena 3D 获 1472 Elo；3.1 Pro 在 3DCodeArena 获 1116 Elo #2）",
-          "强大的 I2V 视觉对齐能力（Gemini 4 Argon 在 Code2Video-Compass 综合排名 #4，平均分 4.600，0.921 ES，L-TVA 领先）",
-          "MotionGraphicsBench pass@1 达 63.0%（Gemini 4 Neon xhigh），且能生成整洁可扩展的零 JS 内联 SVG"
+          "擅长 3D 空间数学、Three.js/GLSL 实时着色器与 2.5D 等距微缩画布的零外链单文件直出",
+          "图生视频（I2V）与参考风格还原能力强，适合作为视觉原型的快速生成底座",
+          "能够生成结构整洁、零 JS 依赖的纯 SMIL 内联 SVG 动效，方便直接嵌入网页"
         ],
         "cons": [
-          "在 HyperFrames 2D 品牌动效 Elo 上落后于 Claude Opus 5.5（1536 Elo / 78.0%）和 GPT-6.3 Astra（Code2Video-AA 上 Argon 为 1259 Elo，Neon 约 1359 Elo）",
-          "缺乏浏览器截图反馈的单轮盲写可能导致多元素时序同步出现轻微偏差（3.1 Pro 在 MotionGraphicsBench 上为 33.0%）"
+          "复杂商业 2D 品牌排版与镜头节奏控制仍不如 Claude Opus + HyperFrames/Remotion 细腻",
+          "单轮盲写缺乏浏览器截图回看时，多元素复杂时序同步偶有偏移，需要补加截帧校验"
         ]
       },
       "summary": "代码驱动的 Gemini 管线，擅长生成高数学密度的单文件 Three.js/GLSL 世界、2.5D 等距 Canvas 微缩景观及零 JS 动画 SVG；相比耗时数小时的重型智能体循环，在空间 3D 几何与成本效益上更具优势。"
@@ -4971,18 +4701,6 @@
           "method": "http_get_200"
         },
         {
-          "label": "Artificial Analysis Code2Video-AA",
-          "url": "https://artificialanalysis.ai/evaluations/code2video-aa",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Code2Video 论文 (arXiv:2510.01174)",
-          "url": "https://arxiv.org/abs/2510.01174",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
           "label": "X Gemini 副导演评审 (@horacedodd)",
           "url": "https://x.com/horacedodd/status/2036904386409226247",
           "verified": true,
@@ -5011,8 +4729,8 @@
           "name": "带时间戳的音视频评审或逆向 Prompt 生成",
           "role": "多模态分析师 / 裁判",
           "input": "接入的视频 + MM:SS 评估标准或拆解 Schema",
-          "mechanism": "同时检查音频与视频流，用 MM:SS 时间戳标记瑕疵、进行 5 维度成对比较评分（Code2Video-AA 使用 Gemini 4 Argon）、校验 Code2Video 空间网格，或将参考片段逆向工程为带时间码的 Veo/代码 Prompt。",
-          "output": "结构化评审 JSON、成对 Elo 评判结果或逐镜头 Prompt 规范"
+          "mechanism": "同时解析音频与视频轨道，按 MM:SS 时间戳标记穿帮、闪烁或音画不同步问题，或将竞品/参考视频逆向拆解为带时间码的分镜与代码规格。",
+          "output": "结构化缺陷评审 JSON、成片质量复检报告或逐镜头 Prompt 规范"
         },
         {
           "step": 3,
@@ -5040,9 +4758,9 @@
         "typical_latency": "静态 <5m 片段需数秒；>10m 视频在后台 agentic 模式下思考/工具往返耗时略高",
         "typical_cost": "agentic 模式可将长视频输入 token 减少高达 88%；区间剪辑仅按 [start_offset, end_offset] 计费",
         "pros": [
-          "原生同步理解音频与视频流（不同于仅看帧的 VLM）",
-          "行业标准多模态裁判与评审底座（Code2Video 默认 VLM Critic；Code2Video-AA 5 维度 Elo 裁判）",
-          "最高 24 fps 的灵活采样可捕捉快速动态图形闪烁"
+          "原生同步理解音轨与视频流（相比只看静态抽帧的视觉模型能抓到卡顿和音画错位）",
+          "支持高达 24 fps 的细粒度采样，可精准捕捉快节奏动效闪烁与转场缺陷",
+          "非常适合做「竞品视频拆解 → 反推分镜/Prompt」以及自动成片质检环节"
         ],
         "cons": [
           "默认 1 FPS 采样会遗漏亚秒级快速转场，除非配置自定义 fps 或平铺条带",
@@ -5050,146 +4768,6 @@
         ]
       },
       "summary": "利用 Gemini 4 的原生音视频理解、自定义 24-fps 剪辑以及可选的智能体时间线导航（节省 88% token），作为多模态评审、逆向 Prompt 生成器及成对裁判，赋能现代视频管线。"
-    },
-    {
-      "pipeline_id": "multi_vibevideo_opus_astra_gemini_mcp",
-      "ecosystem": "multi_model",
-      "generation_paradigm": "code_driven",
-      "deployment_classification": "empirical_multi_model_deployment",
-      "collaborating_models": [
-        "Claude Opus 5.5",
-        "GPT-6 Astra",
-        "Gemini 3.8 Flash",
-        "Gemini 4 Argon"
-      ],
-      "role_handoff_map": [
-        {
-          "step": 1,
-          "stage": "Prompt 对齐的生产计划",
-          "model": "Claude Opus 5.5 (Claude Code) / GPT-6 Astra (Codex CLI)",
-          "responsibility": "通过 plan_production 将用户简报拆解为逐字引用的需求、有序节拍以及最小高风险预览目标。"
-        },
-        {
-          "step": 2,
-          "stage": "代码驱动预览与场景合成",
-          "model": "Claude Opus 5.5 / GPT-6 Astra",
-          "responsibility": "编写可编辑的 HTML/Canvas、WebGL/Three.js、Remotion、Manim 或 FFmpeg/TTS 源代码，并渲染最小预览片段。"
-        },
-        {
-          "step": 3,
-          "stage": "上下文外多模态音视频感知",
-          "model": "Gemini 3.8 Flash (MCP Perception Server)",
-          "responsibility": "运行隔离的短时音视频检查（describe_media、locate_event、inspect_segment、transcribe_speech、check_requirement），返回带归一化边界框的紧凑 SHA-256 绑定 Findings，避免编码器上下文膨胀。"
-        },
-        {
-          "step": 4,
-          "stage": "双时钟 Diff 验证与标准评判",
-          "model": "Claude Opus 5.5 / GPT-6 Astra + Gemini 3.8 Flash & Gemini 4 Argon",
-          "responsibility": "编码器修复代码并调用 compare_media(finding_id=...) 确认解决，运行 probe_media/submit_delivery；由 Gemini 3.8 Flash + Gemini 4 Argon 在 239 项 VibeVideoBench 任务上进行评估。"
-        }
-      ],
-      "title": "VibeVideoAgent：Opus / Astra 编程智能体 + 上下文外 Gemini 感知 MCP",
-      "author_or_org": "Kling-Keye (Xuanyu Zheng et al., arXiv:2611.34237)",
-      "maturity_tier": "research_and_production_verified",
-      "is_curated_showcase": true,
-      "source_urls": [
-        {
-          "label": "GitHub 仓库",
-          "url": "https://github.com/Kling-Keye/VibeVideoAgent",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "arXiv 论文 (2611.34237)",
-          "url": "https://arxiv.org/abs/2611.34237",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "SKILL.md 工作流规范",
-          "url": "https://github.com/Kling-Keye/VibeVideoAgent/blob/main/src/vibevideo_mcp/skills/vibevideo/SKILL.md",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "VibeVideoBench 论文",
-          "url": "https://arxiv.org/html/2610.35864v2",
-          "verified": true,
-          "method": "http_get_200"
-        }
-      ],
-      "primary_source_url": "https://github.com/Kling-Keye/VibeVideoAgent",
-      "tooling_stack": [
-        "Claude Code (Opus 5.5 / Sonnet 5.5)",
-        "Codex CLI (GPT-6 Astra)",
-        "Gemini 3.8 Flash / Gemini 4 Argon",
-        "VibeVideoAgent MCP (11 Tools)",
-        "PreToolUse Hook",
-        "Remotion / Manim / Three.js / HTML Canvas",
-        "FFmpeg & ffprobe"
-      ],
-      "stages": [
-        {
-          "step": 1,
-          "name": "需求对齐与风险优先规划",
-          "role": "规划器（Opus 5.5 / Astra）",
-          "input": "自然语言视频需求简报与可选参考资产",
-          "mechanism": "调用 plan_production 传入逐字 prompt_quote 需求、可观测模态声明、有序节拍及最高风险预览决策；PreToolUse 钩子会阻止编辑，直至 status(task_id) 激活该计划。",
-          "output": "锁定在 .vibevideo/runs/<task_id>/ 下的 task_id 计划"
-        },
-        {
-          "step": 2,
-          "name": "最小预览代码生成与渲染",
-          "role": "编码器（Opus 5.5 / Astra）",
-          "input": "经验证的生产计划与源代码",
-          "mechanism": "编写渲染器无关代码（Remotion、Manim、HTML/Canvas、Three.js 或 FFmpeg/TTS），并在投入全量组装前渲染定向预览片段。",
-          "output": "简短的预览 MP4 / 音频片段"
-        },
-        {
-          "step": 3,
-          "name": "隔离式 Gemini 多模态检查",
-          "role": "感知评审（Gemini 3.8 Flash MCP）",
-          "input": "选定媒体片段（<=256 帧，最高 16 fps）+ 需求 ID",
-          "mechanism": "Gemini 在编码器上下文之外通过 check_requirement、inspect_segment、locate_event 和 transcribe_speech 执行检查，返回绑定媒体 SHA-256、带归一化 [left, top, right, bottom] 边界框的紧凑时间戳 Findings。",
-          "output": "紧凑 JSON Findings（pass/fail/uncertain）"
-        },
-        {
-          "step": 4,
-          "name": "双时钟 Diff 修复与交付探测",
-          "role": "编码器 + 本地信号校验器",
-          "input": "Fail/uncertain Findings + 修改后的源码",
-          "mechanism": "编码器修补源码、重新渲染，并通过 compare_media(finding_id=...) 在完全相同的时刻验证修复效果。在调用 register_artifact 和 submit_delivery 前运行本地 probe_media（检查解码、重复帧、端点接缝、LUFS 响度）。",
-          "output": "经校验的最终 MP4 + 哈希绑定的交付清单"
-        }
-      ],
-      "qa_and_determinism_mechanisms": [
-        "PreToolUse 钩子阻止编码器直接读取原始 PNG/MP4 文件，强制所有媒体检查通过紧凑的 SHA-256 绑定 MCP Findings 进行",
-        "双时钟 compare_media(finding_id=...) 验证代码修改是否真正解决了先前的缺陷",
-        "本地离线 probe_media 检查流解码、重复/冻结帧、端点接缝、静音及 EBU R128 LUFS 响度",
-        "默认单任务护栏：40 次语义调用、8,192 采样帧、7,200s 音频预算"
-      ],
-      "prompt_templates": [
-        {
-          "label": "VibeVideoAgent 技能协议（步骤 1-5）",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "1. Ground the plan. Read the brief and identify supplied assets by project-relative path. Call plan_production before coding. Pass the original prompt, intended goal, deliverables, and ordered beats. Give each requirement an ID, a verbatim prompt_quote, an observable claim and the evidence modalities needed.\n3. Render and check the risky decision early. Call check_requirement with the planned requirement ID and stage=preview.\n4. Revise with evidence. For a failure, edit the source, render again, and use compare_media(finding_id=..., media=...) on the same region or event.\n5. Verify the encoded delivery. Run probe_media on the final file... Call register_artifact with the encoded video, editable files and replayable argv. Then call submit_delivery.",
-          "zh_note": "规范编码前的生产规划流程，要求先提取原始需求、资产路径与节拍并锁定任务计划。"
-        }
-      ],
-      "metrics_and_tradeoffs": {
-        "typical_latency": "每次 239 项任务的 VibeVideoBench 运行需数分钟；预览优先循环避免了全量渲染重写",
-        "typical_cost": "每项任务最多 40 次 Gemini 感知调用 + 编程底座 token（避免了上下文膨胀）",
-        "pros": [
-          "在 239 项 VibeVideoBench 任务上所有底座均取得实证提升：Opus 5.5 L3 Mean 4.03 -> 4.43（音画同步 +0.56：3.89 -> 4.45）；GPT-6 Astra L3 Mean 4.03 -> 4.27，L1 98.93% -> 99.51%",
-          "渲染器无关的 11 工具 MCP 在 Claude Code 和 Codex CLI 中表现完全一致",
-          "绝不会向感知端点泄露完整源代码或 .env 凭据（仅片段与问题离开本地机器）"
-        ],
-        "cons": [
-          "由于依赖 fcntl 文件锁，暂不原生支持 Windows（需要 Linux、macOS 或 WSL2）",
-          "需要支持原生 generateContent（含内联视频/音频与结构化输出）的外部 Gemini API 密钥"
-        ]
-      },
-      "summary": "经过实证的多模型部署方案（arXiv:2611.34237 + MIT 开源 MCP 服务器），在 239 项 VibeVideoBench 任务中将 Claude Opus 5.5 或 GPT-6 Astra 编程智能体与上下文外 Gemini 3.8 Flash 多模态感知相结合。"
     },
     {
       "pipeline_id": "multi_nakazakifam_opus_codex_gemini_hyperframes",
@@ -5472,148 +5050,6 @@
       "summary": "T3 Code 中的实证三模型工作流：Claude Opus 作为主编排器，调度 Gemini 子智能体完成视频剪辑与格式调整，自行应用叠加图形，并将多平台浏览器上传委托给 Codex。"
     },
     {
-      "pipeline_id": "multi_code2video_opus_gemini_manim",
-      "ecosystem": "multi_model",
-      "generation_paradigm": "code_driven",
-      "deployment_classification": "empirical_multi_model_deployment",
-      "collaborating_models": [
-        "Claude Opus (Claude-4-Opus / Opus 4.1)",
-        "Gemini Pro (gemini-2.5-pro-preview-05-06)"
-      ],
-      "role_handoff_map": [
-        {
-          "step": 1,
-          "stage": "教学大纲与分镜",
-          "model": "Claude Opus (Planner)",
-          "responsibility": "将目标知识点与可选参考视觉扩展为渐进式 JSON 大纲（stage1.py）及每行 <=10 词的 Manim 分镜（stage2.py）。"
-        },
-        {
-          "step": 2,
-          "stage": "网格锚定 Manim 代码生成与 ScopeRefine",
-          "model": "Claude Opus (Coder)",
-          "responsibility": "并行合成锁定于 6x6 A1-F6 视觉锚点的分章节 Manim CE v0.19.0 代码（stage3.py），并通过 ScopeRefine 隔离编译/渲染错误。"
-        },
-        {
-          "step": 3,
-          "stage": "视觉锚点布局评审",
-          "model": "Gemini Pro (VLM Critic)",
-          "responsibility": "检查叠加 6x6 A1-F6 坐标网格的渲染关键帧（stage4.py），并将结构化 JSON 布局/遮挡/缩放修复返回给 Opus。"
-        },
-        {
-          "step": 4,
-          "stage": "美学（AES）与 TeachQuiz 验证",
-          "model": "Gemini Pro + Cross-Model Judge Panel",
-          "responsibility": "在 117 个 MMMC STEM 主题上对 5 维度美学与结构（AES）及上下文遗忘 TeachQuiz 进行评分。"
-        }
-      ],
-      "title": "Code2Video (ICML 2026)：Claude Opus 规划/编码器 + Gemini Pro 6×6 视觉锚点评审器",
-      "author_or_org": "Show Lab, NUS (Yanzhe Chen, Kevin Qinghong Lin, Mike Zheng Shou)",
-      "maturity_tier": "research_and_production_verified",
-      "is_curated_showcase": true,
-      "source_urls": [
-        {
-          "label": "GitHub Repo",
-          "url": "https://github.com/showlab/Code2Video",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "arXiv Paper (2510.01174)",
-          "url": "https://arxiv.org/abs/2510.01174",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Stage 3 Coder Prompt",
-          "url": "https://raw.githubusercontent.com/showlab/Code2Video/main/prompts/stage3.py",
-          "verified": true,
-          "method": "http_get_200"
-        },
-        {
-          "label": "Stage 4 Critic Prompt",
-          "url": "https://raw.githubusercontent.com/showlab/Code2Video/main/prompts/stage4.py",
-          "verified": true,
-          "method": "http_get_200"
-        }
-      ],
-      "primary_source_url": "https://github.com/showlab/Code2Video",
-      "tooling_stack": [
-        "Claude Opus (LLM API)",
-        "Gemini Pro (VLM Critic API)",
-        "Manim Community Edition v0.19.0",
-        "IconFinder / Icons8 Assets",
-        "ScopeRefine Engine",
-        "FFmpeg"
-      ],
-      "stages": [
-        {
-          "step": 1,
-          "name": "知识大纲与分镜扩展",
-          "role": "规划器（Claude Opus）",
-          "input": "STEM 知识点 + 可选参考图像",
-          "mechanism": "生成结构化 JSON 教学章节（stage1.py），并将其转换为与 Manim 动画步骤配对的同步讲稿台词（<=10 词）（stage2.py）。",
-          "output": "分章节分镜 JSON"
-        },
-        {
-          "step": 2,
-          "name": "并行章节代码生成与 ScopeRefine 调试",
-          "role": "编码器（Claude Opus）",
-          "input": "章节分镜 + TeachingScene 基类",
-          "mechanism": "严格使用 A1-F6 网格上的 place_at_grid / place_in_area 生成 Manim CE v0.19.0 代码（禁用 .to_edge()/.move_to()）；ScopeRefine 将语法/运行时错误定位至行 -> 块 -> 全局作用域。",
-          "output": "可执行 Manim Python 脚本 + 初始渲染帧"
-        },
-        {
-          "step": 3,
-          "name": "6x6 网格视觉锚点布局评审",
-          "role": "评审器（Gemini Pro VLM）",
-          "input": "叠加 6x6 A1-F6 网格的渲染关键帧 + 位置表",
-          "mechanism": "通过 stage4.py 评估对左侧讲义的遮挡、重叠公式/标签、画外裁切及网格利用率，返回严格的 JSON 修复指令。",
-          "output": "面向编码器的结构化 JSON 布局补丁"
-        },
-        {
-          "step": 4,
-          "name": "最终渲染与 TeachQuiz / AES 评估",
-          "role": "渲染器与双评估器",
-          "input": "修复后的 Manim 章节",
-          "mechanism": "将验证后的章节视频拼接为最终 MP4；跨布鲁姆分类法评估美学（AES）与上下文遗忘知识恢复（TeachQuiz）。",
-          "output": "经验证的教育 MP4 + AES / TeachQuiz 分数"
-        }
-      ],
-      "qa_and_determinism_mechanisms": [
-        "离散 6x6 视觉锚点网格（A1-F6）将像素空间 VLM 评审桥接至确定性 Manim 代码坐标（移除后布局 AES 从 74.2 降至 53.1，-21.1 pp）",
-        "ScopeRefine 隔离单章节编译与修复（移除它与并行合成会使成本/延迟增加 5.6x-9.7x 至 91-121+ 分钟）",
-        "上下文遗忘 TeachQuiz 防止 VLM 评审器凭借预训练记忆回答物理/数学测验"
-      ],
-      "prompt_templates": [
-        {
-          "label": "Stage 3 视觉锚点编码器 Prompt（Claude Opus）",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "2. Visual Anchor System (MANDATORY):\n- Use 6x6 grid system (A1-F6) for precise positioning.\n- Pay attention to the positioning of elements to avoid occlusions (e.g., labels and formulas).\n- All labels must be positioned within 1 grid unit of their corresponding objects\n3. POSITIONING METHODS:\n- Point example: self.place_at_grid(obj, 'B2', scale_factor=0.8)\n- Area example: self.place_in_area(obj, 'A1', 'C3', scale_factor=0.7)\n- NEVER use .to_edge(), .move_to(), or manual positioning!",
-          "zh_note": "强制编码器使用 6x6 视觉锚点网格定位元素，避免标签与公式遮挡。"
-        },
-        {
-          "label": "Stage 4 视觉锚点评审器 Prompt（Gemini Pro）",
-          "provenance": "VERBATIM_EXCERPT",
-          "text": "1. ANALYSIS REQUIREMENTS:\n- Analyze this Manim educational video ONLY for layout and spatial positioning issues.\n- Use the provided reference image for precise spatial analysis.\n- Focus on eliminating overlaps, obstructions, and optimizing grid space utilization.\n4. LAYOUT ASSESSMENT (Check ALL):\n- Obstruction: Animations blocking left-side lecture notes [ATTENTION]\n- Overlap: Animation elements (formulas, labels, shapes) overlapping\n- Off-screen: Elements cut off or outside visible area [ESPECIALLY for LONG LABEL]",
-          "zh_note": "指导 VLM 仅针对 Manim 视频的布局、遮挡与空间利用率进行精细审查。"
-        }
-      ],
-      "metrics_and_tradeoffs": {
-        "typical_latency": "并行章节合成（约 10-20m，若无 ScopeRefine 则需 91-121+ 分钟）",
-        "typical_cost": "通过 ScopeRefine 隔离降低 5.6x-9.7x 修复 token/算力开销",
-        "pros": [
-          "官方 README 明确将 Claude Opus（最佳 Manim 代码质量）与 Gemini Pro（最佳 VLM 布局/美学评审）配对",
-          "在 117 个 MMMC 主题上取得显著同行评审提升：AES 37.8 -> 87.9（+50.1 pp），TeachQuiz 40.0 -> 86.0（+46.0 pp）",
-          "多步布鲁姆推理准确率跃升 +54.0 pp（28.0 -> 82.0）"
-        ],
-        "cons": [
-          "仅限于 Manim 教育解说视频，而非商业 HTML/Remotion/3D 品牌影片",
-          "依赖 LaTeX + IconFinder/Icons8 外部资产"
-        ]
-      },
-      "summary": "ICML 2026 三智能体基准与生产系统，明确将 Claude Opus（规划器 + ScopeRefine 编码器）与 Gemini Pro（6x6 视觉锚点 VLM 评审器）配对，相比单次代码生成实现 +46 至 +50 pp 的提升。"
-    },
-    {
       "pipeline_id": "multi_remotion_playbook_gemini_claude_codex",
       "ecosystem": "multi_model",
       "generation_paradigm": "hybrid_multimodal",
@@ -5785,7 +5221,7 @@
           "step": 3,
           "stage": "原生视频逆向工程与成对评判",
           "model": "Gemini 4 Neon / Gemini 4 Argon",
-          "responsibility": "从参考片段重构运镜/翻滚规格（Antigravity + Colab），运行有状态交互检查，或作为独立五轴成对评判器（Code2Video-AA）。"
+          "responsibility": "从参考片段反推运镜与动作规范（Antigravity + Colab），并作为独立视频审片裁判核验成片质量。"
         },
         {
           "step": 4,
@@ -5797,7 +5233,7 @@
       "title": "跨模型角色路由与独立门控（Math-To-Manim 多隔离区 + Orca/Voxyz/LiteLLM）",
       "author_or_org": "HarleyCoops/Math-To-Manim + @canghe + @davepoon + @Voxyz_ai + @swordBluesy",
       "maturity_tier": "production_verified",
-      "is_curated_showcase": false,
+      "is_curated_showcase": true,
       "source_urls": [
         {
           "label": "Math-To-Manim GitHub",
@@ -5879,7 +5315,7 @@
           "name": "跨提供商对抗门控",
           "role": "独立评审器（Jev / Argon / Neon）",
           "input": "带 SHA-256 哈希的候选产物 + 渲染帧",
-          "mechanism": "使用与生成器不同模型家族的模型评估输出（例如 Math-To-Manim 中要求 TypeSafe Jev 评分 >= 3.2/4 且置信度 >= 0.65，或 Code2Video-AA 中的 Gemini 4 Argon 五轴成对评判）。",
+          "mechanism": "用与生成端不同的模型家族做独立审片门控（例如让独立审片模型打分过线后才放行渲染），避免单模型自编自审的盲区。",
           "output": "强类型 PASS/REVISE/RETHINK 裁决与修复路由"
         }
       ],
@@ -5898,7 +5334,7 @@
       ],
       "metrics_and_tradeoffs": {
         "typical_latency": "视任务而定；将剪辑卸载至 Neon/Astra 可避免单一提供商的速率限制卡顿",
-        "typical_cost": "Carry-On Folder 基准测试：相同 7 文件剪辑任务中 Claude 为 13.58M tokens，Gemini 为 4.61M tokens；Code2Video-AA：Opus 5.5 1536 Elo（约 $3.08/任务）对比 GPT-6 Astra 1427 Elo",
+        "typical_cost": "实测同一 7 文件视频剪辑任务：全用 Claude 消耗 13.58M tokens，将粗剪分流给 Gemini 后降至 4.61M tokens（节省约 66%）",
         "pros": [
           "汇聚各家之长（Opus 的 UI 审美、Astra 的 3D 与原生音视频能力、Neon 的视频参考解析与成本效益）",
           "通过独立的跨家族评判器（Jev、Gemini 4 Argon）消除自评偏差"
@@ -5943,7 +5379,7 @@
       "title": "跨 CLI MCP 子智能体与便携式视频工作室桥接（Codex-Subagents + Remotion Superpowers + Motion-Design Skills）",
       "author_or_org": "xuio + DojoCodingLabs + LobzyJay + qualixar",
       "maturity_tier": "community_production",
-      "is_curated_showcase": false,
+      "is_curated_showcase": true,
       "source_urls": [
         {
           "label": "claude-code-codex-subagents",
@@ -10177,6 +9613,88 @@
       ],
       "strengths_and_failure_modes": "打通两种生成范式：将简略需求扩展为电影级 Veo/Omni 规格，并同时跨音频与视觉流审计渲染后的 MP4。失效模式：默认的静态 1 FPS 视频摄入可能漏掉亚秒级动态图形故障，除非指定自定义 fps（最高 24）或平铺条带。",
       "is_curated_showcase": true
+    }
+  ],
+  "runnable_products": [
+    {
+      "name": "HeyGen HyperFrames",
+      "kind": "开源渲染引擎 + Studio（Apache-2.0）",
+      "ecosystems": "GPT-6.3 Astra / Claude / Gemini 通用",
+      "what_it_ships": "商业宣传片、发布片、产品演示（HTML/CSS/GSAP → 确定性 MP4，OpenAI 官方 Astra 发布片同款底座）",
+      "quickstart": "内置跨 CLI SKILL.md，免 React 编译，支持 Studio 二次人工精修",
+      "url": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "name": "Remotion 官方 Claude Code 插件",
+      "kind": "官方插件 + Agent Skills",
+      "ecosystems": "Claude Code（Opus / Fable）",
+      "what_it_ships": "React 品牌动效、动态字幕、UI 产品演示、数据动画短片",
+      "quickstart": "npx create-video@latest --skills 或安装 remotion-dev/claude-code-plugin",
+      "url": "https://github.com/remotion-dev/claude-code-plugin"
+    },
+    {
+      "name": "Remotion Superpowers",
+      "kind": "开源全栈视频工作室 Skill",
+      "ecosystems": "Claude Code / Codex / Gemini CLI",
+      "what_it_ships": "带配音、配乐、动态菜单与逐词字幕的一条龙商业宣传片",
+      "quickstart": "单条 /create-video 斜杠命令串联素材生成、旁白与 Remotion 渲染",
+      "url": "https://github.com/DojoCodingLabs/remotion-superpowers"
+    },
+    {
+      "name": "cpp-3d-styles",
+      "kind": "开源 C++20 影视渲染框架（MIT）",
+      "ecosystems": "GPT-6.3 Astra（Codex CLI）",
+      "what_it_ships": "影视级 3D 风格短片（内置 630 种风格配方 + 独立视频冷读审片闭环）",
+      "quickstart": "加载仓库内 skills/code-to-video-cpp/SKILL.md 直接运行",
+      "url": "https://github.com/petergpt/cpp-3d-styles"
+    },
+    {
+      "name": "Blender MCP + Renda 云端渲染",
+      "kind": "开源 MCP + Modal GPU 扇出 CLI",
+      "ecosystems": "GPT-6.3 Astra / Claude",
+      "what_it_ships": "4K 写实 3D 场景、影视级产品重建与高精度光影动画",
+      "quickstart": "Blender bpy / mcp-for-blender 建场，Renda 一键分发至多卡云端 GPU 渲染",
+      "url": "https://github.com/Vochsel/renda"
+    },
+    {
+      "name": "anidoodle",
+      "kind": "开源手绘动画引擎 + Codex 插件",
+      "ecosystems": "GPT-6.3 Astra（Codex CLI）",
+      "what_it_ships": "32 种手绘 / 白板 / 科普风格动效，可切换 Playwright / HyperFrames / Remotion 后端",
+      "quickstart": "codex plugin marketplace add alexgreensh/anidoodle",
+      "url": "https://github.com/alexgreensh/anidoodle"
+    },
+    {
+      "name": "RemotionPlaybook",
+      "kind": "开源参考视频复刻工具",
+      "ecosystems": "Gemini + Claude Code / Codex",
+      "what_it_ships": "丢入任意参考/竞品动效视频，约 15 分钟拆解并复刻为可编辑 Remotion 工程",
+      "quickstart": "Gemini 场景解析 Prompt → Claude/Codex 按帧校验还原",
+      "url": "https://github.com/madebysaira/RemotionPlaybook"
+    },
+    {
+      "name": "T3 Code",
+      "kind": "开源多模型编程工作台",
+      "ecosystems": "Claude Opus + Gemini + Codex",
+      "what_it_ships": "多模型全自动视频剪辑、竖屏改尺寸、叠层包装与多平台自动发布流水线",
+      "quickstart": "Opus 总控调度 Gemini 剪辑子代理与 Codex 浏览器发布代理",
+      "url": "https://github.com/pingdotgg/t3code"
+    },
+    {
+      "name": "claude-code-codex-subagents",
+      "kind": "开源跨 CLI 无守护进程 MCP",
+      "ecosystems": "Claude Code 调用 GPT-6.3 Astra",
+      "what_it_ships": "在同一个 Claude Code 会话内直接把 3D/C++ 渲染或对抗审片委托给 Astra 子 Agent",
+      "quickstart": "作为 MCP 接入 Claude Code，零供应商锁定",
+      "url": "https://github.com/xuio/claude-code-codex-subagents"
+    },
+    {
+      "name": "Vertex AI Creative Studio & Veo 3.1",
+      "kind": "Google 官方开源多阶段视频工作台",
+      "ecosystems": "Gemini + Veo 3.1 / Nano Banana",
+      "what_it_ships": "带原生环境音与对白的写实镜头、多镜头广告短片（支持首尾帧锁定）",
+      "quickstart": "部署 GoogleCloudPlatform/vertex-ai-creative-studio 串联分镜与 Veo 渲染",
+      "url": "https://github.com/GoogleCloudPlatform/vertex-ai-creative-studio"
     }
   ]
 }
