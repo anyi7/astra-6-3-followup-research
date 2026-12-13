@@ -8,10 +8,44 @@
     claude: { label: "Claude", short: "Claude", color: "#c2410c" },
     gemini: { label: "Gemini", short: "Gemini", color: "#1d4ed8" },
     multi_model: {
-      label: "Cross-Model (Opus+Astra+Neon)",
+      label: "跨模型协同 (Opus+Astra+Neon)",
       short: "Opus+Astra+Neon",
       color: "#92400e",
     },
+  };
+
+  const PARADIGM_ZH = {
+    code_driven: "代码驱动",
+    pixel_diffusion_veo: "像素扩散 (Veo/Omni)",
+    hybrid_multimodal: "混合多模态",
+  };
+
+  const MATURITY_ZH = {
+    production_verified: "生产级验证",
+    production_standard: "生产标准",
+    academic_proven: "论文实证",
+    empirical_deployment: "实战部署",
+    open_source_standard: "开源标准",
+    commercial_platform: "商用平台",
+    documented_pattern: "已记录模式",
+    cross_harness: "跨框架接入",
+  };
+
+  const REGIME_ZH = {
+    one_shot: "单轮直出",
+    persistent_mode: "持续模式",
+    multi_agent_harness: "多智能体",
+    unverified: "未标明",
+    code_driven: "代码驱动",
+    pixel_diffusion_veo: "像素扩散",
+    hybrid_multimodal: "混合多模态",
+  };
+
+  const PROV_ZH = {
+    VERBATIM: "逐字原文",
+    VERBATIM_EXCERPT: "原文节选",
+    OFFICIAL_TEMPLATE: "官方模板",
+    DOCUMENTED_SUMMARY: "结构化摘要",
   };
 
   let appData = null;
@@ -31,6 +65,22 @@
   function safeHttpsUrl(url) {
     const u = String(url ?? "").trim();
     return u.startsWith("https://") ? u : "#";
+  }
+
+  function labelParadigm(key) {
+    return PARADIGM_ZH[key] || key || "";
+  }
+
+  function labelMaturity(key) {
+    return MATURITY_ZH[key] || key || "";
+  }
+
+  function labelRegime(key) {
+    return REGIME_ZH[key] || key || "";
+  }
+
+  function labelProv(key) {
+    return PROV_ZH[key] || key || "";
   }
 
   function svgEl(tag, attrs = {}, textContent = null) {
@@ -66,29 +116,29 @@
     const tb = stats.track_b_summary;
     const kpis = [
       {
-        label: "Day-1 Baseline (X)",
+        label: "首发日基线 (X)",
         value: String(ta.baseline_n),
-        sub: "Launch window · Dec 11–12 02:00 UTC",
+        sub: "首发窗口 · 12-11 至 12-12 02:00 UTC",
       },
       {
-        label: "34h Follow-Up (X)",
+        label: "最新 34h 追踪 (X)",
         value: String(ta.followup_n),
-        sub: `EN ${ta.language_breakdown.followup.EN} · JP ${ta.language_breakdown.followup.JP} · CN ${ta.language_breakdown.followup.CN}`,
+        sub: `英 ${ta.language_breakdown.followup.EN} · 日 ${ta.language_breakdown.followup.JP} · 中 ${ta.language_breakdown.followup.CN}`,
       },
       {
-        label: "Mature Pipelines",
+        label: "成熟视频管线",
         value: String(tb.pipeline_count),
-        sub: `${tb.curated_showcase_count} curated walkthroughs (Astra/Claude/Gemini/Multi)`,
+        sub: `含 ${tb.curated_showcase_count} 套深度拆解（Astra/Claude/Gemini/多模型）`,
       },
       {
-        label: "Gemini Prompt Patterns",
+        label: "Gemini 提示词模式",
         value: String(tb.gemini_pattern_count),
-        sub: `${tb.gemini_patterns_paradigm_breakdown.code_driven} code · ${tb.gemini_patterns_paradigm_breakdown.pixel_diffusion_veo} Veo/Omni · ${tb.gemini_patterns_paradigm_breakdown.hybrid_multimodal} hybrid`,
+        sub: `${tb.gemini_patterns_paradigm_breakdown.code_driven} 代码 · ${tb.gemini_patterns_paradigm_breakdown.pixel_diffusion_veo} Veo/Omni · ${tb.gemini_patterns_paradigm_breakdown.hybrid_multimodal} 混合`,
       },
       {
-        label: "Verification & Grounding",
+        label: "溯源与链接验真",
         value: "100%",
-        sub: "Snowflake UTC + 0 baseline overlaps + HTTP 200 audit",
+        sub: "Snowflake 验真 · 0 基线重叠 · HTTP 200",
       },
     ];
 
@@ -125,10 +175,9 @@
     const svg = svgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
-      "aria-label": "Baseline vs Follow-up S1-S7 scenario distribution chart",
+      "aria-label": "首发基线与最新34小时S1-S7场景分布对比图",
     });
 
-    // Horizontal grid lines
     const ticks = 4;
     for (let i = 0; i <= ticks; i++) {
       const val = (maxVal / ticks) * i;
@@ -175,27 +224,27 @@
 
       const g = svgEl("g", { class: "bar-group", tabindex: "0" });
 
-      const rBase = svgEl("rect", {
-        x: cx - barW - gap / 2,
-        y: baseY,
-        width: barW,
-        height: Math.max(2, baseH),
-        rx: 3,
-        fill: "#9aa3b2",
-      });
-      const rFu = svgEl("rect", {
-        x: cx + gap / 2,
-        y: fuY,
-        width: barW,
-        height: Math.max(2, fuH),
-        rx: 3,
-        fill: "#0f766e",
-      });
+      g.appendChild(
+        svgEl("rect", {
+          x: cx - barW - gap / 2,
+          y: baseY,
+          width: barW,
+          height: Math.max(2, baseH),
+          rx: 3,
+          fill: "#9aa3b2",
+        })
+      );
+      g.appendChild(
+        svgEl("rect", {
+          x: cx + gap / 2,
+          y: fuY,
+          width: barW,
+          height: Math.max(2, fuH),
+          rx: 3,
+          fill: "#0f766e",
+        })
+      );
 
-      g.appendChild(rBase);
-      g.appendChild(rFu);
-
-      // Value labels above bars
       g.appendChild(
         svgEl(
           "text",
@@ -226,7 +275,6 @@
         )
       );
 
-      // X axis label + delta pill
       svg.appendChild(
         svgEl(
           "text",
@@ -263,10 +311,10 @@
       );
 
       const tipHtml = `
-        <strong>${esc(row.code)}</strong>: ${esc(row.label)}<br/>
-        Day-1 Baseline: <strong>${row.baseline_count}</strong> (${row.baseline_pct}%)<br/>
-        Follow-Up (34h): <strong>${row.followup_count}</strong> (${row.followup_pct}%)<br/>
-        Shift: <strong>${deltaSign}${row.delta_pct_points.toFixed(1)} pp</strong>
+        <strong>${esc(row.code)}</strong>：${esc(row.label)}<br/>
+        首发日基线：<strong>${row.baseline_count}</strong>（${row.baseline_pct}%）<br/>
+        最新 34h 追踪：<strong>${row.followup_count}</strong>（${row.followup_pct}%）<br/>
+        变化幅度：<strong>${deltaSign}${row.delta_pct_points.toFixed(1)} pp</strong>
       `;
       g.addEventListener("mousemove", (e) => showTooltip(e, tipHtml));
       g.addEventListener("mouseleave", hideTooltip);
@@ -276,9 +324,9 @@
 
     wrap.appendChild(svg);
     legend.innerHTML = `
-      <span class="legend-item"><span class="legend-swatch" style="background:#9aa3b2"></span>Day-1 Launch Baseline (n=${stats.track_a_summary.baseline_n})</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:#0f766e"></span>Follow-Up Window (n=${stats.track_a_summary.followup_n})</span>
-      <span class="legend-item">Hover bars for full S1–S7 taxonomy details</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#9aa3b2"></span>首发日基线（n=${stats.track_a_summary.baseline_n}）</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#0f766e"></span>最新 34h 追踪（n=${stats.track_a_summary.followup_n}）</span>
+      <span class="legend-item">悬停柱状图可查看 S1–S7 完整分类说明</span>
     `;
   }
 
@@ -304,7 +352,7 @@
     const svg = svgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
-      "aria-label": "Top tooling stack frequency chart",
+      "aria-label": "高频工具链频次分布图",
     });
 
     items.forEach((d, idx) => {
@@ -338,7 +386,7 @@
       rect.addEventListener("mousemove", (e) =>
         showTooltip(
           e,
-          `<strong>${esc(d.tool)}</strong><br/>Verified appearances: <strong>${d.count}</strong>`
+          `<strong>${esc(d.tool)}</strong><br/>核验出现次数：<strong>${d.count}</strong>`
         )
       );
       rect.addEventListener("mouseleave", hideTooltip);
@@ -368,15 +416,15 @@
     pillsWrap.innerHTML =
       toolingMode === "track_a"
         ? `
-      <span class="mini-pill">Lang: EN ${lb.EN} (59.5%)</span>
-      <span class="mini-pill">JP ${lb.JP} (26.4%)</span>
-      <span class="mini-pill">CN ${lb.CN} (14.2%)</span>
-      <span class="mini-pill">Regime: 1-shot ${reg.one_shot} · Persistent ${reg.persistent_mode} · Multi-Agent ${reg.multi_agent_harness}</span>
+      <span class="mini-pill">语种：英 ${lb.EN} (59.5%)</span>
+      <span class="mini-pill">日 ${lb.JP} (26.4%)</span>
+      <span class="mini-pill">中 ${lb.CN} (14.2%)</span>
+      <span class="mini-pill">模式：单轮 ${reg.one_shot} · 持续 ${reg.persistent_mode} · 多智能体 ${reg.multi_agent_harness}</span>
     `
         : `
-      <span class="mini-pill">Code-Driven: ${pb.code_driven}</span>
-      <span class="mini-pill">Hybrid Multimodal: ${pb.hybrid_multimodal}</span>
-      <span class="mini-pill">Pixel Diffusion (Veo/Omni): ${pb.pixel_diffusion_veo}</span>
+      <span class="mini-pill">代码驱动：${pb.code_driven}</span>
+      <span class="mini-pill">混合多模态：${pb.hybrid_multimodal}</span>
+      <span class="mini-pill">像素扩散 (Veo/Omni)：${pb.pixel_diffusion_veo}</span>
     `;
   }
 
@@ -385,18 +433,18 @@
     wrap.innerHTML = "";
 
     const series = [
-      { label: "Claude Opus 5.5 (HeyGen v1 Elo)", value: 1585, max: 1700, color: "#c2410c", unit: "Elo" },
-      { label: "Claude Opus 5.5 (Code2Video-AA)", value: 1536, max: 1700, color: "#c2410c", unit: "Elo" },
-      { label: "Gemini 4 Neon (Design Arena 3D)", value: 1472, max: 1700, color: "#1d4ed8", unit: "Elo" },
-      { label: "GPT-6 Astra Max (Code2Video-AA)", value: 1427, max: 1700, color: "#0f766e", unit: "Elo" },
-      { label: "Gemini 4 Argon (Code2Video-AA)", value: 1259, max: 1700, color: "#1d4ed8", unit: "Elo" },
-      { label: "Gemini 3.1 Pro (3DCodeArena)", value: 1116, max: 1700, color: "#1d4ed8", unit: "Elo" },
-      { label: "Claude Opus 4.7 (3DCodeBench)", value: 977, max: 1700, color: "#c2410c", unit: "Elo" },
+      { label: "Claude Opus 5.5（HeyGen v1）", value: 1585, max: 1700, color: "#c2410c", unit: "Elo" },
+      { label: "Claude Opus 5.5（Code2Video-AA）", value: 1536, max: 1700, color: "#c2410c", unit: "Elo" },
+      { label: "Gemini 4 Neon（Design Arena 3D）", value: 1472, max: 1700, color: "#1d4ed8", unit: "Elo" },
+      { label: "GPT-6 Astra Max（Code2Video-AA）", value: 1427, max: 1700, color: "#0f766e", unit: "Elo" },
+      { label: "Gemini 4 Argon（Code2Video-AA）", value: 1259, max: 1700, color: "#1d4ed8", unit: "Elo" },
+      { label: "Gemini 3.1 Pro（3DCodeArena）", value: 1116, max: 1700, color: "#1d4ed8", unit: "Elo" },
+      { label: "Claude Opus 4.7（3DCodeBench）", value: 977, max: 1700, color: "#c2410c", unit: "Elo" },
     ];
 
     const W = 540;
     const H = 270;
-    const margin = { top: 14, right: 54, bottom: 20, left: 210 };
+    const margin = { top: 14, right: 54, bottom: 20, left: 222 };
     const plotW = W - margin.left - margin.right;
     const plotH = H - margin.top - margin.bottom;
     const rowH = plotH / series.length;
@@ -404,7 +452,7 @@
     const svg = svgEl("svg", {
       viewBox: `0 0 ${W} ${H}`,
       role: "img",
-      "aria-label": "Cross-ecosystem grounded benchmark Elo comparison",
+      "aria-label": "跨生态公开基准 Elo 对比图",
     });
 
     series.forEach((d, idx) => {
@@ -436,7 +484,7 @@
       });
 
       rect.addEventListener("mousemove", (e) =>
-        showTooltip(e, `<strong>${esc(d.label)}</strong><br/>Score: <strong>${d.value} ${d.unit}</strong>`)
+        showTooltip(e, `<strong>${esc(d.label)}</strong><br/>得分：<strong>${d.value} ${d.unit}</strong>`)
       );
       rect.addEventListener("mouseleave", hideTooltip);
       svg.appendChild(rect);
@@ -485,7 +533,7 @@
         <td>${esc(b.astra_value)}</td>
         <td>${esc(b.claude_value)}</td>
         <td>${esc(b.gemini_value)}</td>
-        <td><a href="${esc(safeHttpsUrl(b.source_url))}" target="_blank" rel="noopener noreferrer">Source &nearr;</a></td>
+        <td><a href="${esc(safeHttpsUrl(b.source_url))}" target="_blank" rel="noopener noreferrer">原文 &nearr;</a></td>
       </tr>`
       )
       .join("");
@@ -498,11 +546,11 @@
     });
 
     const specs = [
-      { key: "all", label: `All (${counts.all})` },
+      { key: "all", label: `全部 (${counts.all})` },
       { key: "astra", label: `GPT-6.3 Astra (${counts.astra})` },
       { key: "claude", label: `Claude (${counts.claude})` },
       { key: "gemini", label: `Gemini (${counts.gemini})` },
-      { key: "multi_model", label: `Cross-Model (Opus+Astra+Neon) (${counts.multi_model})` },
+      { key: "multi_model", label: `跨模型协同 (Opus+Astra+Neon) (${counts.multi_model})` },
     ];
 
     const bar = document.getElementById("eco-filter-bar");
@@ -545,7 +593,7 @@
           .map(
             (st) => `
           <div class="stage-node">
-            <div class="stage-step">Stage ${esc(st.step)}</div>
+            <div class="stage-step">阶段 ${esc(st.step)}</div>
             <div class="stage-name">${esc(st.name)}</div>
             <span class="stage-role">${esc(st.role)}</span>
             <p class="stage-mech">${esc(st.mechanism)}</p>
@@ -572,13 +620,13 @@
           handoffHtml = `
           <div class="handoff-box">
             <div class="handoff-box-head">
-              <span>Cross-Model Role Handoff Map</span>
+              <span>跨模型角色交接图谱</span>
               <div class="pill-wrap">${modelsLine}</div>
             </div>
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
-                  <tr><th>#</th><th>Stage</th><th>Model</th><th>Responsibility</th></tr>
+                  <tr><th>#</th><th>阶段</th><th>负责模型</th><th>核心职责</th></tr>
                 </thead>
                 <tbody>${rows}</tbody>
               </table>
@@ -592,12 +640,13 @@
           <details class="prompt-details" ${idx === 0 ? "open" : ""}>
             <summary class="prompt-summary">
               <span class="prompt-summary-left">
-                <span>Prompt: ${esc(pt.label)}</span>
-                <span class="prov-tag">${esc(pt.provenance)}</span>
+                <span>Prompt：${esc(pt.label)}</span>
+                <span class="prov-tag">${esc(labelProv(pt.provenance))}</span>
               </span>
-              <button type="button" class="copy-btn" data-copy-text="${esc(pt.text)}">Copy</button>
+              <button type="button" class="copy-btn" data-copy-text="${esc(pt.text)}">复制</button>
             </summary>
             <div class="prompt-body">
+              ${pt.zh_note ? `<div style="margin-bottom:8px;font-size:13px;color:var(--ink-2);background:var(--surface-alt);padding:6px 10px;border-radius:6px;"><strong>中文导读：</strong>${esc(pt.zh_note)}</div>` : ""}
               <pre class="prompt-pre">${esc(pt.text)}</pre>
             </div>
           </details>`
@@ -613,7 +662,7 @@
         const sources = (p.source_urls || [])
           .map(
             (s) =>
-              `<a class="source-link-btn" href="${esc(safeHttpsUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label || "Source")} &nearr;</a>`
+              `<a class="source-link-btn" href="${esc(safeHttpsUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label || "原文链接")} &nearr;</a>`
           )
           .join("");
 
@@ -623,15 +672,15 @@
             <div>
               <div class="pipeline-badges">
                 <span class="eco-badge ${esc(p.ecosystem)}">${esc(ecoInfo.label)}</span>
-                <span class="meta-badge">${esc(p.generation_paradigm)}</span>
-                <span class="meta-badge">${esc(p.maturity_tier)}</span>
+                <span class="meta-badge">${esc(labelParadigm(p.generation_paradigm))}</span>
+                <span class="meta-badge">${esc(labelMaturity(p.maturity_tier))}</span>
               </div>
               <h3 class="pipeline-title">${esc(p.title)}</h3>
               <div class="pipeline-author">${esc(p.author_or_org)} · <code>${esc(p.pipeline_id)}</code></div>
             </div>
             <div class="pipeline-telemetry">
-              <div class="telemetry-chip"><strong>Latency</strong>${esc(p.metrics_and_tradeoffs?.typical_latency)}</div>
-              <div class="telemetry-chip"><strong>Cost</strong>${esc(p.metrics_and_tradeoffs?.typical_cost)}</div>
+              <div class="telemetry-chip"><strong>典型耗时</strong>${esc(p.metrics_and_tradeoffs?.typical_latency)}</div>
+              <div class="telemetry-chip"><strong>典型成本</strong>${esc(p.metrics_and_tradeoffs?.typical_cost)}</div>
             </div>
           </div>
 
@@ -642,11 +691,11 @@
 
           <div class="pill-group-row">
             <div class="pill-list-box">
-              <div class="pill-list-label">Tooling Stack</div>
+              <div class="pill-list-label">工具链栈</div>
               <div class="pill-wrap">${(p.tooling_stack || []).map((t) => `<span class="tech-pill">${esc(t)}</span>`).join("")}</div>
             </div>
             <div class="pill-list-box">
-              <div class="pill-list-label">QA &amp; Determinism Gates</div>
+              <div class="pill-list-label">质检与确定性门禁</div>
               <div class="pill-wrap">${(p.qa_and_determinism_mechanisms || []).map((q) => `<span class="tech-pill">${esc(q)}</span>`).join("")}</div>
             </div>
           </div>
@@ -655,17 +704,17 @@
 
           <div class="tradeoffs-row">
             <div>
-              <div class="pill-list-label" style="color:var(--positive)">Strengths</div>
+              <div class="pill-list-label" style="color:var(--positive)">核心优势</div>
               <ul class="tradeoff-list">${pros}</ul>
             </div>
             <div>
-              <div class="pill-list-label" style="color:var(--negative)">Constraints &amp; Tradeoffs</div>
+              <div class="pill-list-label" style="color:var(--negative)">约束与权衡</div>
               <ul class="tradeoff-list">${cons}</ul>
             </div>
           </div>
 
           <div class="source-links-row">
-            <span class="pill-list-label" style="margin:0">Verified Sources:</span>
+            <span class="pill-list-label" style="margin:0">已核验原文链接：</span>
             ${sources}
           </div>
         </article>`;
@@ -681,7 +730,7 @@
           navigator.clipboard.writeText(text).catch(() => {});
         }
         const orig = btn.textContent;
-        btn.textContent = "Copied";
+        btn.textContent = "已复制";
         setTimeout(() => {
           btn.textContent = orig;
         }, 1200);
@@ -700,9 +749,11 @@
         statusId: c.status_id,
         authorOrTitle: c.handle,
         category: c.scenario_code,
+        categoryDisplay: c.scenario_code,
         categoryDetail: c.scenario_label,
         language: c.language,
         regime: c.execution_regime,
+        regimeDisplay: labelRegime(c.execution_regime),
         tooling: c.tech_stack || [],
         summary: c.summary,
         timestamp: c.published_at_utc,
@@ -715,6 +766,7 @@
           c.scenario_label,
           c.language,
           c.execution_regime,
+          labelRegime(c.execution_regime),
           ...(c.tech_stack || []),
           c.summary,
         ]
@@ -732,9 +784,11 @@
         statusId: "",
         authorOrTitle: `${p.title} — ${p.author_or_org}`,
         category: p.generation_paradigm,
-        categoryDetail: p.maturity_tier,
+        categoryDisplay: labelParadigm(p.generation_paradigm),
+        categoryDetail: labelMaturity(p.maturity_tier),
         language: "MULTI",
         regime: p.generation_paradigm,
+        regimeDisplay: labelParadigm(p.generation_paradigm),
         tooling: p.tooling_stack || [],
         summary: p.summary,
         timestamp: "",
@@ -745,6 +799,7 @@
           p.title,
           p.author_or_org,
           p.generation_paradigm,
+          labelParadigm(p.generation_paradigm),
           ...(p.collaborating_models || []),
           ...(p.tooling_stack || []),
           p.summary,
@@ -757,16 +812,18 @@
     for (const gp of data.gemini_patterns || []) {
       rows.push({
         dataset: "gemini_patterns",
-        datasetLabel: "Track B3 (Prompt)",
+        datasetLabel: "Track B3 (提示词)",
         id: gp.pattern_id,
         statusId: "",
-        authorOrTitle: `${gp.title} (${gp.model_family})`,
+        authorOrTitle: `${gp.title}（${gp.model_family}）`,
         category: gp.generation_paradigm,
-        categoryDetail: gp.prompt_provenance,
+        categoryDisplay: labelParadigm(gp.generation_paradigm),
+        categoryDetail: labelProv(gp.prompt_provenance),
         language: "MULTI",
         regime: gp.generation_paradigm,
+        regimeDisplay: labelParadigm(gp.generation_paradigm),
         tooling: gp.tooling_stack || [],
-        summary: `${gp.strengths_and_failure_modes} | Prompt: ${gp.prompt_text.slice(0, 140)}…`,
+        summary: `${gp.strengths_and_failure_modes} ｜ Prompt：${gp.prompt_text.slice(0, 140)}…`,
         timestamp: "",
         url: gp.source_url,
         searchBlob: [
@@ -774,6 +831,7 @@
           gp.title,
           gp.model_family,
           gp.generation_paradigm,
+          labelParadigm(gp.generation_paradigm),
           ...(gp.tooling_stack || []),
           gp.prompt_text,
           gp.strengths_and_failure_modes,
@@ -811,7 +869,7 @@
         return true;
       });
 
-      countLabel.textContent = `Showing ${filtered.length} of ${allRows.length} verified records`;
+      countLabel.textContent = `当前显示 ${filtered.length} / ${allRows.length} 条已核验记录`;
 
       tbody.innerHTML = filtered
         .map(
@@ -823,11 +881,11 @@
             ${r.statusId ? `<br/><small class="mono" style="color:var(--muted)">${esc(r.statusId)}</small>` : ""}
           </td>
           <td><strong>${esc(r.authorOrTitle)}</strong>${r.timestamp ? `<br/><small class="mono" style="color:var(--muted)">${esc(r.timestamp)}</small>` : ""}</td>
-          <td><code>${esc(r.category)}</code><br/><small style="color:var(--muted)">${esc(r.categoryDetail)}</small></td>
-          <td><span class="mono">${esc(r.language)}</span><br/><small>${esc(r.regime)}</small></td>
+          <td><code>${esc(r.categoryDisplay)}</code><br/><small style="color:var(--muted)">${esc(r.categoryDetail)}</small></td>
+          <td><span class="mono">${esc(r.language)}</span><br/><small>${esc(r.regimeDisplay)}</small></td>
           <td><div class="pill-wrap">${r.tooling.slice(0, 5).map((t) => `<span class="tech-pill">${esc(t)}</span>`).join("")}</div></td>
           <td>${esc(r.summary)}</td>
-          <td><a class="source-link-btn" href="${esc(safeHttpsUrl(r.url))}" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td>
+          <td><a class="source-link-btn" href="${esc(safeHttpsUrl(r.url))}" target="_blank" rel="noopener noreferrer">查看原文 &nearr;</a></td>
         </tr>`
         )
         .join("");
@@ -876,7 +934,7 @@
     try {
       const resp = await fetch("./data.json", { cache: "no-store" });
       if (!resp.ok) {
-        throw new Error(`HTTP ${resp.status} loading ./data.json`);
+        throw new Error(`加载 ./data.json 失败（HTTP ${resp.status}）`);
       }
       appData = await resp.json();
       const stats = appData.stats;
@@ -894,7 +952,7 @@
     } catch (err) {
       const kpiStrip = document.getElementById("kpi-strip");
       if (kpiStrip) {
-        kpiStrip.innerHTML = `<div class="kpi-card"><strong>Data Load Error</strong><p>${esc(err.message)}</p></div>`;
+        kpiStrip.innerHTML = `<div class="kpi-card"><strong>数据加载失败</strong><p>${esc(err.message)}</p></div>`;
       }
     }
   }
