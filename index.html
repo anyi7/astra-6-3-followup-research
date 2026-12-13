@@ -31,9 +31,9 @@
       <div class="container">
         <div class="window-badge-row">
           <span class="badge badge-window">
-            Track A 追踪窗口：<strong>2026-12-12 02:00 UTC &rarr; 2026-12-13 12:00 UTC</strong>（34 小时 · 64 位 Snowflake 验真）
+            最新 X 案例采集窗口：<strong>2026-12-12 02:00 UTC &rarr; 2026-12-13 12:00 UTC</strong>（34 小时 · 推文时间戳验真）
           </span>
-          <span class="badge badge-grounding">100% 原文链接与引用溯源 · 与首发基线零重叠</span>
+          <span class="badge badge-grounding">100% 原文链接可追溯 · 与首发基线零重叠</span>
         </div>
 
         <h1 class="hero-title">
@@ -58,7 +58,7 @@
             <article class="takeaway-card">
               <span class="takeaway-num">02</span>
               <h3>日语生态爆发与 Remotion 破冰</h3>
-              <p>日语创作者占比由首发 5.7%（6 案）暴涨至 26.4%（39 案）；Remotion 从首发仅 1 条稀疏案例破冰至 7 条实拍成片，HyperFrames 在 Track A 达 3 条，而独立 Framer Motion / Rive / AE ExtendScript 仍为 0。</p>
+              <p>日语创作者占比由首发 5.7%（6 案）暴涨至 26.4%（39 案）；Remotion 从首发仅 1 条稀疏案例破冰至 7 条实拍成片，HyperFrames 在最新 X 案例中达 3 条，而独立 Framer Motion / Rive / AE ExtendScript 仍为 0。</p>
             </article>
             <article class="takeaway-card">
               <span class="takeaway-num">03</span>
@@ -80,11 +80,11 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">Track A &amp; Track B 定量遥测统计</div>
+            <div class="section-eyebrow">定量数据统计与趋势对比</div>
             <h2>首发基线 vs. 最新 34 小时场景演进与跨生态基准图谱</h2>
           </div>
           <p class="section-note">
-            Track A 严格执行 X 64 位 Snowflake UTC 时间戳校验，与 12 月 11–12 日首发基线（<code>n=106</code>）零 ID 重叠；Track B 不限单日窗口，跨 X、GitHub 与公开论文收录成熟可落地工程管线。
+            两部分数据分工明确：<strong>「最新 X 案例」</strong>严格核验每条推文发布时间，与 12 月 11–12 日首发基线（<code>n=106</code>）零重叠，用于观察社区实时风向；<strong>「成熟管线库」</strong>不限单日窗口，跨 X、GitHub 与公开论文收录可直接落地的完整视频工程方案。
           </p>
         </div>
 
@@ -113,8 +113,8 @@
                 <p class="chart-sub">渲染引擎/框架出现频次与社区语种分布</p>
               </div>
               <div class="segmented-control" role="group" aria-label="工具栈数据集切换">
-                <button type="button" class="seg-btn active" data-tool-mode="track_a">Track A (n=148)</button>
-                <button type="button" class="seg-btn" data-tool-mode="track_b">Track B (n=27)</button>
+                <button type="button" class="seg-btn active" data-tool-mode="track_a">最新 X 案例 (n=148)</button>
+                <button type="button" class="seg-btn" data-tool-mode="track_b">成熟管线库 (n=27)</button>
               </div>
             </div>
             <div id="tooling-chart-wrap" class="svg-wrap"></div>
@@ -140,7 +140,7 @@
         <div class="telemetry-subgrid">
           <div class="panel-card">
             <h3>首发日“零/稀疏工具库”最新追踪表</h3>
-            <p class="panel-sub">首发窗口为 0 或极稀疏的动效工具在最新 148 条 Track A 案例中的变化</p>
+            <p class="panel-sub">首发窗口为 0 或极稀疏的动效工具，在最新 148 条 X 平台案例中的新增变化</p>
             <div class="table-scroll">
               <table class="data-table" id="gap-tracker-table">
                 <thead>
@@ -183,7 +183,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-eyebrow">跨生态综合对比（Track B1–B4）</div>
+            <div class="section-eyebrow">跨生态综合对比（Astra · Claude · Gemini · 多模型）</div>
             <h2>Astra vs. Claude vs. Gemini 能力矩阵与多智能体协同模式</h2>
           </div>
           <p class="section-note">
@@ -262,7 +262,7 @@
         <div class="collab-panel">
           <div class="collab-header">
             <div>
-              <div class="section-eyebrow">Track B4 深度拆解</div>
+              <div class="section-eyebrow">多智能体协同深度拆解</div>
               <h3>Opus / Astra / Neon 多智能体协同四大成熟模式</h3>
             </div>
             <span class="badge badge-multi">4 套经论文与实战验证的跨模型架构</span>
@@ -366,10 +366,10 @@
         <div class="section-header">
           <div>
             <div class="section-eyebrow">全量可溯源证据库</div>
-            <h2>已核验数据集检索器（Track A 案例 · Track B 管线 · Gemini 提示词）</h2>
+            <h2>全量数据集检索（最新 X 案例 · 成熟管线 · Gemini 提示词）</h2>
           </div>
           <p class="section-note">
-            支持按关键词、数据集、<code>S1–S7</code> 场景、语种及运行模式即时筛选全部 <code>148</code> 条 Track A 最新 X 案例、<code>27</code> 条 Track B 成熟管线与 <code>12</code> 条 Gemini 提示词模式，一键直达原文链接。
+            支持按关键词、数据类别、<code>S1–S7</code> 场景、语种及运行模式即时筛选全部 <code>148</code> 条最新 X 平台案例、<code>27</code> 条跨生态成熟管线与 <code>12</code> 条 Gemini 提示词模式，一键直达原文链接。
           </p>
         </div>
 
@@ -385,13 +385,13 @@
           </div>
           <div class="explorer-selects">
             <select id="filter-source-kind" aria-label="按来源数据集筛选">
-              <option value="all">全部数据集 (187)</option>
-              <option value="track_a">Track A 最新一天 X 案例 (148)</option>
-              <option value="track_b_astra">Track B：GPT-6.3 Astra 管线</option>
-              <option value="track_b_claude">Track B：Claude 管线</option>
-              <option value="track_b_gemini">Track B：Gemini 管线</option>
-              <option value="track_b_multi_model">Track B：多模型协同管线</option>
-              <option value="gemini_patterns">Track B3：Gemini 提示词模式 (12)</option>
+              <option value="all">全部数据类别 (187)</option>
+              <option value="track_a">最新 34h X 平台案例 (148)</option>
+              <option value="track_b_astra">成熟管线：GPT-6.3 Astra</option>
+              <option value="track_b_claude">成熟管线：Claude</option>
+              <option value="track_b_gemini">成熟管线：Gemini</option>
+              <option value="track_b_multi_model">成熟管线：多模型协同</option>
+              <option value="gemini_patterns">Gemini 提示词模式 (12)</option>
             </select>
             <select id="filter-scenario" aria-label="按 S1-S7 场景筛选">
               <option value="all">全部 S1–S7 场景</option>
@@ -454,7 +454,7 @@
     <div class="container footer-inner">
       <div>
         <strong>GPT-6.3 Astra 生态追踪与跨模型视频生成管线全景图谱</strong>
-        <span> · 最新追踪窗口 2026-12-12 02:00 UTC &rarr; 2026-12-13 12:00 UTC · 100% URL 与 Snowflake 验真</span>
+        <span> · 最新 X 案例采集窗口 2026-12-12 02:00 UTC &rarr; 2026-12-13 12:00 UTC · 100% 原文链接与发布时间验真</span>
       </div>
       <div>
         <a href="https://github.com/anyi7/astra-6-3-followup-research" target="_blank" rel="noopener noreferrer">GitHub 源码仓库</a>

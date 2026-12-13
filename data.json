@@ -170,7 +170,7 @@
             "@raphaelsoeiro",
             "@FreedomAIG"
           ],
-          "notes": "第 2 天迎来爆发（7 个经验证的 Track A 案例，包括 @dariusgaynor、@KevEdelson、@MitchLeahe、@FreedomAIG），对比第 1 天仅 1 个稀疏案例。"
+          "notes": "第 2 天迎来爆发（7 个经核验的最新 X 案例，包括 @dariusgaynor、@KevEdelson、@MitchLeahe、@FreedomAIG），对比第 1 天仅 1 个稀疏案例。"
         },
         {
           "tool": "Manim",
@@ -179,14 +179,14 @@
           "sample_handles": [
             "@XMihura"
           ],
-          "notes": "1 个 Track A 多智能体集群案例（@XMihura + ElevenLabs MCP）；Track B 中存在成熟的 MCP 桥接方案（Math-To-Manim）。"
+          "notes": "1 个 最新 X 多智能体集群案例（@XMihura + ElevenLabs MCP）；成熟管线库中存在成熟的 MCP 桥接方案（Math-To-Manim）。"
         },
         {
           "tool": "GSAP_standalone",
           "baseline_status": "零",
           "followup_count": 0,
           "sample_handles": [],
-          "notes": "0 个独立纯 GSAP 渲染；2 个 Track A 案例在 HyperFrames 内使用 GSAP（@Y0urDumble、@deezeecodes）。"
+          "notes": "0 个独立纯 GSAP 渲染；2 个 最新 X 案例在 HyperFrames 内使用 GSAP（@Y0urDumble、@deezeecodes）。"
         },
         {
           "tool": "Framer_Motion",
@@ -202,7 +202,7 @@
           "sample_handles": [
             "@FreedomAIG"
           ],
-          "notes": "1 个经验证的 Track A 渲染（@FreedomAIG 的 Remotion/Lottie 抽帧 QA 管线）。"
+          "notes": "1 个经核验的最新 X 实拍案例（@FreedomAIG 的 Remotion/Lottie 抽帧 QA 管线）。"
         },
         {
           "tool": "Rive",
@@ -248,7 +248,7 @@
             "@deezeecodes",
             "@HansHutbjjk"
           ],
-          "notes": "3 个经验证的 Track A 渲染（@Y0urDumble、@deezeecodes、@HansHutbjjk），且在 12 月 12 日工作室套件中获得大量采用。"
+          "notes": "3 个经核验的最新 X 实拍案例（@Y0urDumble、@deezeecodes、@HansHutbjjk），且在 12 月 12 日工作室套件中获得大量采用。"
         }
       ]
     },

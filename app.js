@@ -138,7 +138,7 @@
       {
         label: "溯源与链接验真",
         value: "100%",
-        sub: "Snowflake 验真 · 0 基线重叠 · HTTP 200",
+        sub: "推文时间验真 · 0 基线重叠 · 链接全通",
       },
     ];
 
@@ -161,9 +161,19 @@
     const legend = document.getElementById("scenario-legend");
     wrap.innerHTML = "";
 
+    const SCENARIO_SHORT = {
+      S1: "交互 3D 沙盒",
+      S2: "Blender 3D",
+      S3: "自研渲染器",
+      S4: "纯代码短片",
+      S5: "音画重建 QA",
+      S6: "UI 微交互",
+      S7: "科普动画",
+    };
+
     const W = 920;
-    const H = 310;
-    const margin = { top: 26, right: 24, bottom: 56, left: 48 };
+    const H = 332;
+    const margin = { top: 26, right: 24, bottom: 74, left: 48 };
     const plotW = W - margin.left - margin.right;
     const plotH = H - margin.top - margin.bottom;
 
@@ -280,7 +290,7 @@
           "text",
           {
             x: cx,
-            y: margin.top + plotH + 18,
+            y: margin.top + plotH + 17,
             "text-anchor": "middle",
             "font-size": "12",
             "font-weight": "700",
@@ -288,6 +298,20 @@
             "font-family": "var(--mono)",
           },
           row.code
+        )
+      );
+
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: cx,
+            y: margin.top + plotH + 34,
+            "text-anchor": "middle",
+            "font-size": "11",
+            fill: "#3b4252",
+          },
+          SCENARIO_SHORT[row.code] || ""
         )
       );
 
@@ -299,7 +323,7 @@
           "text",
           {
             x: cx,
-            y: margin.top + plotH + 35,
+            y: margin.top + plotH + 51,
             "text-anchor": "middle",
             "font-size": "10.5",
             "font-weight": "700",
@@ -744,7 +768,7 @@
     for (const c of data.followup_cases || []) {
       rows.push({
         dataset: "track_a",
-        datasetLabel: "Track A (X)",
+        datasetLabel: "最新 X 案例",
         id: c.case_id,
         statusId: c.status_id,
         authorOrTitle: c.handle,
@@ -779,7 +803,7 @@
       const dsKey = `track_b_${p.ecosystem}`;
       rows.push({
         dataset: dsKey,
-        datasetLabel: `Track B (${ECO_META[p.ecosystem]?.short || p.ecosystem})`,
+        datasetLabel: `成熟管线 (${ECO_META[p.ecosystem]?.short || p.ecosystem})`,
         id: p.pipeline_id,
         statusId: "",
         authorOrTitle: `${p.title} — ${p.author_or_org}`,
@@ -812,7 +836,7 @@
     for (const gp of data.gemini_patterns || []) {
       rows.push({
         dataset: "gemini_patterns",
-        datasetLabel: "Track B3 (提示词)",
+        datasetLabel: "Gemini 提示词",
         id: gp.pattern_id,
         statusId: "",
         authorOrTitle: `${gp.title}（${gp.model_family}）`,
