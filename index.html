@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT-6.3 Astra Follow-Up Survey &amp; Cross-Ecosystem Video Pipelines</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">A6.3</span>
+        <div>
+          <div class="brand-title">Astra 6.3 Follow-Up &amp; Code-Video Atlas</div>
+          <div class="brand-sub">Multilingual X Telemetry · Mature Pipelines · Opus/Astra/Neon Collaboration</div>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Section navigation">
+        <a href="#telemetry">Telemetry</a>
+        <a href="#synthesis">Synthesis &amp; Multi-Agent</a>
+        <a href="#showcase">Mature Pipelines</a>
+        <a href="#explorer">Dataset Explorer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO & EXECUTIVE TAKEAWAYS -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="window-badge-row">
+          <span class="badge badge-window">
+            Track A Window: <strong>2026-12-12 02:00 UTC &rarr; 2026-12-13 12:00 UTC</strong> (34h, Snowflake-Verified)
+          </span>
+          <span class="badge badge-grounding">100% URL &amp; Citation Grounded · Zero Baseline Overlap</span>
+        </div>
+
+        <h1 class="hero-title">
+          GPT-6.3 Astra Ecosystem Follow-Up &amp; Cross-Ecosystem Video Pipelines
+        </h1>
+        <p class="hero-lead">
+          A rigorous quantitative follow-up on X (<strong>n=148</strong> fresh multilingual cases vs. <strong>n=106</strong> Day-1 baseline) paired with a cross-source engineering audit of <strong>27 mature pipelines</strong> across <strong>GPT-6.3 Astra</strong>, <strong>Claude (Opus 5.5 / Fable 5.2)</strong>, <strong>Gemini (4 Neon / Veo 3.1 / Omni 1.2)</strong>, and <strong>Opus + Astra + Neon</strong> multi-agent orchestrations.
+        </p>
+
+        <div id="kpi-strip" class="kpi-grid" aria-label="Key metrics">
+          <!-- Populated dynamically from data.json -->
+        </div>
+
+        <div class="takeaways-panel">
+          <div class="section-eyebrow">Executive Takeaways</div>
+          <div class="takeaways-grid">
+            <article class="takeaway-card">
+              <span class="takeaway-num">01</span>
+              <h3>Playable Worlds &rarr; Deterministic Shorts (<code>S4</code> +12.1 pp)</h3>
+              <p>One-shot Three.js worlds (<code>S1</code>) dropped from 27.4% to 12.8% as creators pivoted to headless MP4 pipelines: pure-code shorts (<code>S4</code>: 21.7% &rarr; 33.8%) and Blender <code>bpy</code> films (<code>S2</code>: 16.0% &rarr; 23.0%).</p>
+            </article>
+            <article class="takeaway-card">
+              <span class="takeaway-num">02</span>
+              <h3>Japanese Surge &amp; Remotion Breakout</h3>
+              <p>Japanese creators jumped from 5.7% (6) to 26.4% (39) of Track A output. Remotion broke out from 1 sparse Day-1 post to 7 verified renders; HyperFrames hit 3 Track A renders, while Framer Motion/Rive/AE stayed at 0.</p>
+            </article>
+            <article class="takeaway-card">
+              <span class="takeaway-num">03</span>
+              <h3>Persistent Mode Ceilings &amp; Cost Inversion</h3>
+              <p>Unbounded Persistent runs exposed 61-min timeouts, 1,000-file sandbox caps, and a 3&times; cost inversion ($18.53 vs $6.13 Max on AA v5.0.2). Mature builds counter with <code>renderFrame(t)</code>, <code>vN.mp4</code> checkpoints, and 3-round caps.</p>
+            </article>
+            <article class="takeaway-card">
+              <span class="takeaway-num">04</span>
+              <h3>Opus + Astra + Neon Beats Solo Cliffs</h3>
+              <p>No solo model wins every stage: Claude Opus leads 2D craft (1536 Elo), Astra leads 3D/C++ depth &amp; <code>video_read</code> QA, and Gemini leads 3D geometry &amp; out-of-context perception (raising Opus A/V sync +0.56 and Manim AES +50.1 pp).</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUANTITATIVE STATISTICS & INTERACTIVE CHARTS -->
+    <section id="telemetry" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Track A &amp; Track B Quantitative Telemetry</div>
+            <h2>Baseline vs. 34-Hour Follow-Up Shift &amp; Benchmark Landscape</h2>
+          </div>
+          <p class="section-note">
+            Track A enforces strict X Snowflake UTC verification and zero ID overlap with the Dec 11–12 baseline (<code>n=106</code>). Track B spans unrestricted-date mature repositories, benchmarks, and verified production threads.
+          </p>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Chart 1: Scenario Shift -->
+          <div class="chart-card chart-card-wide">
+            <div class="chart-header">
+              <div>
+                <h3>Scenario Distribution Shift (<code>S1</code>–<code>S7</code>)</h3>
+                <p class="chart-sub">Day-1 Launch Baseline (n=106) vs. Follow-Up Window (n=148)</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Scenario chart metric toggle">
+                <button type="button" class="seg-btn active" data-chart-mode="pct">% Share</button>
+                <button type="button" class="seg-btn" data-chart-mode="count">Count</button>
+              </div>
+            </div>
+            <div id="scenario-chart-wrap" class="svg-wrap"></div>
+            <div id="scenario-legend" class="chart-legend"></div>
+          </div>
+
+          <!-- Chart 2: Language & Tooling Stack -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Tooling Stack &amp; Language Breakdown</h3>
+                <p class="chart-sub">Multilingual spread &amp; top rendering technologies</p>
+              </div>
+              <div class="segmented-control" role="group" aria-label="Tooling chart dataset toggle">
+                <button type="button" class="seg-btn active" data-tool-mode="track_a">Track A (n=148)</button>
+                <button type="button" class="seg-btn" data-tool-mode="track_b">Track B (n=27)</button>
+              </div>
+            </div>
+            <div id="tooling-chart-wrap" class="svg-wrap"></div>
+            <div id="language-pills" class="mini-stat-row"></div>
+          </div>
+
+          <!-- Chart 3: Cross-Ecosystem Benchmark Landscape -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <h3>Cross-Ecosystem Elo &amp; Uplift Landscape</h3>
+                <p class="chart-sub">Grounded public benchmarks (explicit metric per bar)</p>
+              </div>
+            </div>
+            <div id="benchmark-chart-wrap" class="svg-wrap"></div>
+            <p class="chart-footnote">
+              Code2Video-AA (n=114, HyperFrames) &amp; HeyGen v1 (n=168) measure single-turn 2D HTML/GSAP Elo; 3DCodeBench measures Blender geometry Elo; VibeVideoAgent/Code2Video measure closed-loop multi-agent uplift.
+            </p>
+          </div>
+        </div>
+
+        <!-- Day-1 Gap Tracker + Execution Regime + Benchmark Table -->
+        <div class="telemetry-subgrid">
+          <div class="panel-card">
+            <h3>Day-1 Motion Library Gap Tracker</h3>
+            <p class="panel-sub">Status of Day-1 zero/sparse tools across 148 fresh Track A cases</p>
+            <div class="table-scroll">
+              <table class="data-table" id="gap-tracker-table">
+                <thead>
+                  <tr>
+                    <th>Library / Tool</th>
+                    <th>Day-1 Status</th>
+                    <th>Follow-Up</th>
+                    <th>Verified Evidence</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Cross-Ecosystem Grounded Benchmarks</h3>
+            <p class="panel-sub">Verified leaderboards, academic papers &amp; field cost ratios</p>
+            <div class="table-scroll">
+              <table class="data-table" id="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>Benchmark &amp; Metric</th>
+                    <th>GPT-6 / 6.3 Astra</th>
+                    <th>Claude (Opus / Fable)</th>
+                    <th>Gemini (Neon / Argon)</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CROSS-ECOSYSTEM SYNTHESIS & MULTI-AGENT COLLABORATION -->
+    <section id="synthesis" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Cross-Ecosystem Synthesis (Track B1–B4)</div>
+            <h2>Astra vs. Claude vs. Gemini &amp; Opus / Astra / Neon Collaboration</h2>
+          </div>
+          <p class="section-note">
+            Comparing single-ecosystem capabilities against verified multi-agent pipelines where Opus, Astra, and Neon divide planning, 3D/code synthesis, audio/TTS, and out-of-context QA.
+          </p>
+        </div>
+
+        <div class="panel-card matrix-card">
+          <h3>Capability &amp; Routing Matrix</h3>
+          <div class="table-scroll">
+            <table class="data-table matrix-table">
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th class="col-astra">GPT-6.3 Astra (Codex)</th>
+                  <th class="col-claude">Claude (Opus 5.5 / Fable 5.2)</th>
+                  <th class="col-gemini">Gemini (4 Neon / Veo 3.1 / Omni)</th>
+                  <th class="col-multi">Cross-Model (Opus+Astra+Neon)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Core Strength</strong></td>
+                  <td>3D depth (<code>bpy</code>, C++20/Metal, WebGL2), native A/V QA, audio-beat cutting</td>
+                  <td>2D commercial craft, Remotion/HyperFrames typography, instruction hierarchy</td>
+                  <td>Blind spatial math (<code>1472 Elo</code> 3D), Veo/Omni photorealism, expressive TTS, VLM perception</td>
+                  <td>Eliminates single-model cliffs by routing each stage to its frontier specialist</td>
+                </tr>
+                <tr>
+                  <td><strong>2D &amp; Typography Craft</strong></td>
+                  <td>Strong with <code>motion.md</code> / tokens; plainer default typography</td>
+                  <td><strong>#1 Frontier</strong>: 1536 Elo (AA), 1585 Elo (HeyGen v1), 78% MGB Pass@1</td>
+                  <td>Neon 63% MGB Pass@1; zero-JS SMIL SVG &amp; CJK isometric canvas</td>
+                  <td>Opus authors typography/HUD overlays; Astra/Neon supply 3D &amp; motion layers</td>
+                </tr>
+                <tr>
+                  <td><strong>3D &amp; Custom Renderers</strong></td>
+                  <td><strong>#1 Velocity</strong>: 12.11M-tri Blender, Metal-RT, ~3&times; cheaper/faster than Fable</td>
+                  <td>2D-vs-3D inversion: 93.7% Blender exec but #7 Geometry Elo (977)</td>
+                  <td>#2 <code>3DCodeArena</code> (3.1 Pro 1116 Elo), #1 Design Arena 3D (Neon 1472)</td>
+                  <td>Astra owns <code>bpy</code>/C++/WebGL2; Gemini extracts 3D camera params from video</td>
+                </tr>
+                <tr>
+                  <td><strong>Native A/V Self-QA</strong></td>
+                  <td>Native <code>video_read</code> catches 24fps-in-60fps &amp; 150ms micro-stutter</td>
+                  <td>No native temporal A/V; relies on still grids or external VLM MCP</td>
+                  <td>Agentic Video Understanding (88% token savings) + 3.8 Flash Perception MCP</td>
+                  <td>Out-of-context Gemini MCP + non-self Argon/Jev judge defeats 94.2% self-bias</td>
+                </tr>
+                <tr>
+                  <td><strong>Autonomy &amp; Cost</strong></td>
+                  <td>Up to 8h45m Persistent, but 61m timeout, 1k-file cap &amp; $18.53 vs $6.13 inversion</td>
+                  <td>4.5h–5.5h autonomous HyperFrames teams (~$90); ~$3.08/task single-turn Opus</td>
+                  <td>10m56s 3.1k-line blind Neon pass; -66% token burn offloading rough cuts</td>
+                  <td>Daemonless subagents (<code>T3 Code</code>, <code>codex_task</code>) + shared Carry-On folders</td>
+                </tr>
+                <tr>
+                  <td><strong>Dominant Failure Modes</strong></td>
+                  <td>Unbounded Persistent rewrites; repo instruction drift; 61m session crashes</td>
+                  <td>3D spatial errors; 40% SVG truncation (<code>Vector-Bench</code>); high token burn</td>
+                  <td>Single-turn timing sync misses (3.1 Pro); Veo 4–15s clip caps &amp; subtitle bleed</td>
+                  <td><code>fcntl</code> OS locks (Linux/WSL2); &gt;20MB local media handoff friction</td>
+                </tr>
+                <tr>
+                  <td><strong>Recommended Routing</strong></td>
+                  <td>Headless Blender, C++/Metal shaders, Three.js worlds, audio-reactive edits</td>
+                  <td>Brand promos, Remotion/HyperFrames 2D motion, Manim planning, orchestration</td>
+                  <td>Expressive TTS, photoreal B-roll (Veo/Omni), camera extraction, VLM judging</td>
+                  <td>Full commercial spots, STEM explainers, and automated multi-shot studios</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="collab-panel">
+          <div class="collab-header">
+            <div>
+              <div class="section-eyebrow">Track B4 Deep Dive</div>
+              <h3>Opus / Astra / Neon Multi-Agent Collaboration Patterns</h3>
+            </div>
+            <span class="badge badge-multi">4 Verified Cross-Model Architectures</span>
+          </div>
+
+          <div class="collab-grid">
+            <article class="collab-card">
+              <div class="collab-top">
+                <span class="collab-tag">Pattern 01 · Perception MCP</span>
+                <span class="collab-metric">Opus A/V Sync +0.56 (3.89 &rarr; 4.45)</span>
+              </div>
+              <h4>Out-of-Context Perception MCP (<code>VibeVideoAgent</code>)</h4>
+              <div class="handoff-flow">
+                <span class="model-pill pill-claude">Opus 5.5 / Astra</span>
+                <span class="flow-arrow">&rarr;</span>
+                <span class="model-pill pill-gemini">Gemini 3.8 Flash MCP</span>
+                <span class="flow-arrow">&rarr;</span>
+                <span class="model-pill pill-gemini">Argon Judge</span>
+              </div>
+              <p>A <code>PreToolUse</code> hook blocks coders from reading raw frames into context. Gemini 3.8 Flash inspects &le;256-frame excerpts via 11 stdio MCP tools and returns compact JSON Findings with normalized bounding boxes pinned to SHA-256 hashes.</p>
+            </article>
+
+            <article class="collab-card">
+              <div class="collab-top">
+                <span class="collab-tag">Pattern 02 · Spatial Contract</span>
+                <span class="collab-metric">AES +50.1 pp (37.8 &rarr; 87.9)</span>
+              </div>
+              <h4>Discrete Anchor Grid &amp; Scene-Spec Bridge (<code>Code2Video</code> / <code>RemotionPlaybook</code>)</h4>
+              <div class="handoff-flow">
+                <span class="model-pill pill-gemini">Gemini Scene/Grid Critic</span>
+                <span class="flow-arrow">&harr;</span>
+                <span class="model-pill pill-claude">Claude Code (Opus)</span>
+                <span class="flow-arrow">/</span>
+                <span class="model-pill pill-astra">Codex (Astra)</span>
+              </div>
+              <p>Eliminates ambiguous VLM feedback: <code>Code2Video</code> pairs Opus Manim coding with a Gemini 6&times;6 <code>A1–F6</code> grid critic (+46.0 pp TeachQuiz), while <code>RemotionPlaybook</code> converts video shots into millisecond <code>Z-ORDER</code> specs for Opus/Astra.</p>
+            </article>
+
+            <article class="collab-card">
+              <div class="collab-top">
+                <span class="collab-tag">Pattern 03 · Media Factory</span>
+                <span class="collab-metric">38.5s Production Shorts &amp; Social Publishing</span>
+              </div>
+              <h4>Asymmetric Media &amp; Audio-Coupled Factory (<code>@nakazakifam</code> / <code>T3 Code</code>)</h4>
+              <div class="handoff-flow">
+                <span class="model-pill pill-claude">Opus (Overlays)</span>
+                <span class="flow-arrow">+</span>
+                <span class="model-pill pill-astra">Astra (3D / C++ Waves)</span>
+                <span class="flow-arrow">+</span>
+                <span class="model-pill pill-gemini">Gemini (TTS / Cuts)</span>
+              </div>
+              <p><code>@nakazakifam</code> couples <strong>Gemini TTS</strong> voice amplitude directly to <strong>GPT-6.3 Astra</strong> C++/Python ocean waves inside HyperFrames + <code>LTX 2.3</code> avatars; <code>T3 Code</code> lets <strong>Opus</strong> orchestrate <strong>Gemini</strong> cuts and <strong>Codex</strong> browser uploads.</p>
+            </article>
+
+            <article class="collab-card">
+              <div class="collab-top">
+                <span class="collab-tag">Pattern 04 · Routing &amp; Gates</span>
+                <span class="collab-metric">-66% Token Burn &amp; Zero Self-Bias</span>
+              </div>
+              <h4>Carry-On Folder Offload &amp; Non-Self Gates (<code>codex_task</code> / <code>TypeSafe Jev</code>)</h4>
+              <div class="handoff-flow">
+                <span class="model-pill pill-claude">Claude Code</span>
+                <span class="flow-arrow">&harr;</span>
+                <span class="model-pill pill-astra">Astra (Read-Only Audit)</span>
+                <span class="flow-arrow">/</span>
+                <span class="model-pill pill-gemini">Gemini Antigravity</span>
+              </div>
+              <p>Shared <code>CLAUDE.md</code> + <code>AGENTS.md</code> folders cut editing tokens by ~66% (13.58M &rarr; 4.61M) when offloading cuts to Gemini, while <code>claude-code-codex-subagents</code> and <code>Math-To-Manim</code> enforce cross-family adversarial gates.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CURATED MATURE PIPELINE SHOWCASE -->
+    <section id="showcase" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Curated Engineering Walkthroughs</div>
+            <h2>Mature Video &amp; Motion Pipelines (<span id="showcase-total-label">19</span> Verified Architectures)</h2>
+          </div>
+          <p class="section-note">
+            Every curated pipeline includes stage-by-stage architecture flow, determinism &amp; QA gates, verified prompt templates with provenance, cost/latency tradeoffs, and checked original source links.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="eco-filter-bar" role="tablist" aria-label="Filter curated pipelines by ecosystem">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="showcase-grid" class="showcase-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SEARCHABLE / FILTERABLE VERIFIED DATASET EXPLORER -->
+    <section id="explorer" class="section-block section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Complete Grounded Evidence Base</div>
+            <h2>Verified Dataset Explorer (Track A Cases · Track B Pipelines · Gemini Prompts)</h2>
+          </div>
+          <p class="section-note">
+            Inspect every Track A follow-up X post (<code>n=148</code>), Track B mature pipeline (<code>n=27</code>), and Gemini prompting pattern (<code>n=12</code>) with instant search and verified source links.
+          </p>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="search-box-wrap">
+            <label for="record-query-input" class="sr-only">Search verified dataset</label>
+            <input
+              id="record-query-input"
+              type="search"
+              placeholder="Search handle, status ID, pipeline, tool, or prompt..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="explorer-selects">
+            <select id="filter-source-kind" aria-label="Filter by source dataset">
+              <option value="all">All Datasets (187)</option>
+              <option value="track_a">Track A Follow-Up Cases (148)</option>
+              <option value="track_b_astra">Track B: GPT-6.3 Astra Pipelines</option>
+              <option value="track_b_claude">Track B: Claude Pipelines</option>
+              <option value="track_b_gemini">Track B: Gemini Pipelines</option>
+              <option value="track_b_multi_model">Track B: Cross-Model Multi-Agent</option>
+              <option value="gemini_patterns">Track B3: Gemini Prompt Patterns (12)</option>
+            </select>
+            <select id="filter-scenario" aria-label="Filter by S1-S7 scenario">
+              <option value="all">All S1–S7 Categories</option>
+              <option value="S1">S1: Playable 3D Worlds</option>
+              <option value="S2">S2: Blender (bpy) Films</option>
+              <option value="S3">S3: Custom C++/Metal/WebGL2</option>
+              <option value="S4">S4: 100% Code Shorts / Remotion</option>
+              <option value="S5">S5: Native A/V QA &amp; Recon</option>
+              <option value="S6">S6: Web/UI &amp; Animated SVG</option>
+              <option value="S7">S7: Scientific &amp; Explainers</option>
+            </select>
+            <select id="filter-language" aria-label="Filter by language">
+              <option value="all">All Languages</option>
+              <option value="EN">EN</option>
+              <option value="JP">JP</option>
+              <option value="CN">CN</option>
+              <option value="MULTI">MULTI / Docs</option>
+            </select>
+            <select id="filter-regime" aria-label="Filter by regime or paradigm">
+              <option value="all">All Regimes / Paradigms</option>
+              <option value="one_shot">One-Shot</option>
+              <option value="persistent_mode">Persistent Mode</option>
+              <option value="multi_agent_harness">Multi-Agent Harness</option>
+              <option value="unverified">Unverified Regime</option>
+              <option value="code_driven">Paradigm: Code-Driven</option>
+              <option value="pixel_diffusion_veo">Paradigm: Pixel Diffusion (Veo/Omni)</option>
+              <option value="hybrid_multimodal">Paradigm: Hybrid Multimodal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="explorer-meta-bar">
+          <span id="record-count-label">Showing 0 records</span>
+          <button type="button" id="reset-query-btn" class="btn-ghost">Reset Filters</button>
+        </div>
+
+        <div class="panel-card explorer-table-card">
+          <div class="table-scroll">
+            <table class="data-table explorer-table">
+              <thead>
+                <tr>
+                  <th>Dataset / ID</th>
+                  <th>Author / Title</th>
+                  <th>Category / Paradigm</th>
+                  <th>Lang / Mode</th>
+                  <th>Tooling Stack</th>
+                  <th>Summary &amp; Prompt Pattern</th>
+                  <th>Verified Source</th>
+                </tr>
+              </thead>
+              <tbody id="record-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GPT-6.3 Astra Follow-Up Survey &amp; Cross-Ecosystem Video Pipelines</strong>
+        <span> · Follow-up window 2026-12-12 02:00 UTC &rarr; 2026-12-13 12:00 UTC · 100% URL &amp; Snowflake Grounded</span>
+      </div>
+      <div>
+        <a href="https://github.com/anyi7/astra-6-3-followup-research" target="_blank" rel="noopener noreferrer">Source Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

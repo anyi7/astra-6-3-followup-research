@@ -1,0 +1,903 @@
+(() => {
+  "use strict";
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const ECO_META = {
+    astra: { label: "GPT-6.3 Astra", short: "Astra 6.3", color: "#0f766e" },
+    claude: { label: "Claude", short: "Claude", color: "#c2410c" },
+    gemini: { label: "Gemini", short: "Gemini", color: "#1d4ed8" },
+    multi_model: {
+      label: "Cross-Model (Opus+Astra+Neon)",
+      short: "Opus+Astra+Neon",
+      color: "#92400e",
+    },
+  };
+
+  let appData = null;
+  let scenarioMode = "pct";
+  let toolingMode = "track_a";
+  let activeShowcaseFilter = "all";
+
+  function esc(val) {
+    return String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeHttpsUrl(url) {
+    const u = String(url ?? "").trim();
+    return u.startsWith("https://") ? u : "#";
+  }
+
+  function svgEl(tag, attrs = {}, textContent = null) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, String(v));
+    }
+    if (textContent !== null) {
+      el.textContent = String(textContent);
+    }
+    return el;
+  }
+
+  function showTooltip(evt, html) {
+    const tip = document.getElementById("chart-tooltip");
+    if (!tip) return;
+    tip.innerHTML = html;
+    tip.hidden = false;
+    const pad = 14;
+    const x = Math.min(window.innerWidth - 315, Math.max(8, evt.clientX + pad));
+    const y = Math.min(window.innerHeight - 130, Math.max(8, evt.clientY + pad));
+    tip.style.left = `${x}px`;
+    tip.style.top = `${y}px`;
+  }
+
+  function hideTooltip() {
+    const tip = document.getElementById("chart-tooltip");
+    if (tip) tip.hidden = true;
+  }
+
+  function renderKpis(stats) {
+    const ta = stats.track_a_summary;
+    const tb = stats.track_b_summary;
+    const kpis = [
+      {
+        label: "Day-1 Baseline (X)",
+        value: String(ta.baseline_n),
+        sub: "Launch window · Dec 11–12 02:00 UTC",
+      },
+      {
+        label: "34h Follow-Up (X)",
+        value: String(ta.followup_n),
+        sub: `EN ${ta.language_breakdown.followup.EN} · JP ${ta.language_breakdown.followup.JP} · CN ${ta.language_breakdown.followup.CN}`,
+      },
+      {
+        label: "Mature Pipelines",
+        value: String(tb.pipeline_count),
+        sub: `${tb.curated_showcase_count} curated walkthroughs (Astra/Claude/Gemini/Multi)`,
+      },
+      {
+        label: "Gemini Prompt Patterns",
+        value: String(tb.gemini_pattern_count),
+        sub: `${tb.gemini_patterns_paradigm_breakdown.code_driven} code · ${tb.gemini_patterns_paradigm_breakdown.pixel_diffusion_veo} Veo/Omni · ${tb.gemini_patterns_paradigm_breakdown.hybrid_multimodal} hybrid`,
+      },
+      {
+        label: "Verification & Grounding",
+        value: "100%",
+        sub: "Snowflake UTC + 0 baseline overlaps + HTTP 200 audit",
+      },
+    ];
+
+    const wrap = document.getElementById("kpi-strip");
+    wrap.innerHTML = kpis
+      .map(
+        (k) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${esc(k.label)}</div>
+        <div class="kpi-val">${esc(k.value)}</div>
+        <div class="kpi-sub">${esc(k.sub)}</div>
+      </div>`
+      )
+      .join("");
+  }
+
+  function renderScenarioChart(stats) {
+    const rows = stats.track_a_summary.scenario_comparison;
+    const wrap = document.getElementById("scenario-chart-wrap");
+    const legend = document.getElementById("scenario-legend");
+    wrap.innerHTML = "";
+
+    const W = 920;
+    const H = 310;
+    const margin = { top: 26, right: 24, bottom: 56, left: 48 };
+    const plotW = W - margin.left - margin.right;
+    const plotH = H - margin.top - margin.bottom;
+
+    const maxVal =
+      scenarioMode === "pct"
+        ? Math.max(40, ...rows.flatMap((r) => [r.baseline_pct, r.followup_pct]))
+        : Math.max(55, ...rows.flatMap((r) => [r.baseline_count, r.followup_count]));
+
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Baseline vs Follow-up S1-S7 scenario distribution chart",
+    });
+
+    // Horizontal grid lines
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const val = (maxVal / ticks) * i;
+      const y = margin.top + plotH - (val / maxVal) * plotH;
+      svg.appendChild(
+        svgEl("line", {
+          x1: margin.left,
+          x2: margin.left + plotW,
+          y1: y,
+          y2: y,
+          stroke: "#e5e2d9",
+          "stroke-dasharray": i === 0 ? "none" : "3 3",
+        })
+      );
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: margin.left - 8,
+            y: y + 4,
+            "text-anchor": "end",
+            "font-size": "11",
+            fill: "#626b7a",
+            "font-family": "var(--mono)",
+          },
+          scenarioMode === "pct" ? `${Math.round(val)}%` : `${Math.round(val)}`
+        )
+      );
+    }
+
+    const groupW = plotW / rows.length;
+    const barW = Math.min(34, groupW * 0.3);
+    const gap = 6;
+
+    rows.forEach((row, idx) => {
+      const cx = margin.left + groupW * idx + groupW / 2;
+      const baseVal = scenarioMode === "pct" ? row.baseline_pct : row.baseline_count;
+      const fuVal = scenarioMode === "pct" ? row.followup_pct : row.followup_count;
+
+      const baseH = (baseVal / maxVal) * plotH;
+      const fuH = (fuVal / maxVal) * plotH;
+      const baseY = margin.top + plotH - baseH;
+      const fuY = margin.top + plotH - fuH;
+
+      const g = svgEl("g", { class: "bar-group", tabindex: "0" });
+
+      const rBase = svgEl("rect", {
+        x: cx - barW - gap / 2,
+        y: baseY,
+        width: barW,
+        height: Math.max(2, baseH),
+        rx: 3,
+        fill: "#9aa3b2",
+      });
+      const rFu = svgEl("rect", {
+        x: cx + gap / 2,
+        y: fuY,
+        width: barW,
+        height: Math.max(2, fuH),
+        rx: 3,
+        fill: "#0f766e",
+      });
+
+      g.appendChild(rBase);
+      g.appendChild(rFu);
+
+      // Value labels above bars
+      g.appendChild(
+        svgEl(
+          "text",
+          {
+            x: cx - barW / 2 - gap / 2,
+            y: baseY - 5,
+            "text-anchor": "middle",
+            "font-size": "10.5",
+            fill: "#4b5563",
+            "font-family": "var(--mono)",
+          },
+          scenarioMode === "pct" ? `${row.baseline_pct}%` : `${row.baseline_count}`
+        )
+      );
+      g.appendChild(
+        svgEl(
+          "text",
+          {
+            x: cx + barW / 2 + gap / 2,
+            y: fuY - 5,
+            "text-anchor": "middle",
+            "font-size": "10.5",
+            "font-weight": "700",
+            fill: "#0f766e",
+            "font-family": "var(--mono)",
+          },
+          scenarioMode === "pct" ? `${row.followup_pct}%` : `${row.followup_count}`
+        )
+      );
+
+      // X axis label + delta pill
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: cx,
+            y: margin.top + plotH + 18,
+            "text-anchor": "middle",
+            "font-size": "12",
+            "font-weight": "700",
+            fill: "#131720",
+            "font-family": "var(--mono)",
+          },
+          row.code
+        )
+      );
+
+      const deltaSign = row.delta_pct_points > 0 ? "+" : "";
+      const deltaColor =
+        row.delta_pct_points > 0 ? "#0f766e" : row.delta_pct_points < 0 ? "#b91c1c" : "#626b7a";
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: cx,
+            y: margin.top + plotH + 35,
+            "text-anchor": "middle",
+            "font-size": "10.5",
+            "font-weight": "700",
+            fill: deltaColor,
+            "font-family": "var(--mono)",
+          },
+          `${deltaSign}${row.delta_pct_points.toFixed(1)} pp`
+        )
+      );
+
+      const tipHtml = `
+        <strong>${esc(row.code)}</strong>: ${esc(row.label)}<br/>
+        Day-1 Baseline: <strong>${row.baseline_count}</strong> (${row.baseline_pct}%)<br/>
+        Follow-Up (34h): <strong>${row.followup_count}</strong> (${row.followup_pct}%)<br/>
+        Shift: <strong>${deltaSign}${row.delta_pct_points.toFixed(1)} pp</strong>
+      `;
+      g.addEventListener("mousemove", (e) => showTooltip(e, tipHtml));
+      g.addEventListener("mouseleave", hideTooltip);
+      g.addEventListener("blur", hideTooltip);
+      svg.appendChild(g);
+    });
+
+    wrap.appendChild(svg);
+    legend.innerHTML = `
+      <span class="legend-item"><span class="legend-swatch" style="background:#9aa3b2"></span>Day-1 Launch Baseline (n=${stats.track_a_summary.baseline_n})</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#0f766e"></span>Follow-Up Window (n=${stats.track_a_summary.followup_n})</span>
+      <span class="legend-item">Hover bars for full S1–S7 taxonomy details</span>
+    `;
+  }
+
+  function renderToolingChart(stats) {
+    const wrap = document.getElementById("tooling-chart-wrap");
+    const pillsWrap = document.getElementById("language-pills");
+    wrap.innerHTML = "";
+
+    const items =
+      toolingMode === "track_a"
+        ? stats.track_a_summary.top_tooling_counts.slice(0, 9)
+        : stats.track_b_summary.tooling_frequency.slice(0, 9);
+
+    const W = 540;
+    const H = 290;
+    const margin = { top: 14, right: 44, bottom: 18, left: 168 };
+    const plotW = W - margin.left - margin.right;
+    const plotH = H - margin.top - margin.bottom;
+    const maxCnt = Math.max(1, ...items.map((d) => d.count));
+    const rowH = plotH / items.length;
+    const barColor = toolingMode === "track_a" ? "#0f766e" : "#1d4ed8";
+
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Top tooling stack frequency chart",
+    });
+
+    items.forEach((d, idx) => {
+      const y = margin.top + idx * rowH + 4;
+      const h = Math.max(12, rowH - 9);
+      const w = (d.count / maxCnt) * plotW;
+
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: margin.left - 8,
+            y: y + h / 2 + 4,
+            "text-anchor": "end",
+            "font-size": "11.5",
+            fill: "#262b35",
+          },
+          d.tool.length > 24 ? d.tool.slice(0, 22) + "…" : d.tool
+        )
+      );
+
+      const rect = svgEl("rect", {
+        x: margin.left,
+        y,
+        width: Math.max(4, w),
+        height: h,
+        rx: 3,
+        fill: barColor,
+      });
+
+      rect.addEventListener("mousemove", (e) =>
+        showTooltip(
+          e,
+          `<strong>${esc(d.tool)}</strong><br/>Verified appearances: <strong>${d.count}</strong>`
+        )
+      );
+      rect.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(rect);
+
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: margin.left + w + 6,
+            y: y + h / 2 + 4,
+            "font-size": "11",
+            "font-weight": "700",
+            fill: "#131720",
+            "font-family": "var(--mono)",
+          },
+          String(d.count)
+        )
+      );
+    });
+
+    wrap.appendChild(svg);
+
+    const lb = stats.track_a_summary.language_breakdown.followup;
+    const reg = stats.track_a_summary.execution_regime_breakdown;
+    const pb = stats.track_b_summary.paradigm_breakdown;
+    pillsWrap.innerHTML =
+      toolingMode === "track_a"
+        ? `
+      <span class="mini-pill">Lang: EN ${lb.EN} (59.5%)</span>
+      <span class="mini-pill">JP ${lb.JP} (26.4%)</span>
+      <span class="mini-pill">CN ${lb.CN} (14.2%)</span>
+      <span class="mini-pill">Regime: 1-shot ${reg.one_shot} · Persistent ${reg.persistent_mode} · Multi-Agent ${reg.multi_agent_harness}</span>
+    `
+        : `
+      <span class="mini-pill">Code-Driven: ${pb.code_driven}</span>
+      <span class="mini-pill">Hybrid Multimodal: ${pb.hybrid_multimodal}</span>
+      <span class="mini-pill">Pixel Diffusion (Veo/Omni): ${pb.pixel_diffusion_veo}</span>
+    `;
+  }
+
+  function renderBenchmarkChart() {
+    const wrap = document.getElementById("benchmark-chart-wrap");
+    wrap.innerHTML = "";
+
+    const series = [
+      { label: "Claude Opus 5.5 (HeyGen v1 Elo)", value: 1585, max: 1700, color: "#c2410c", unit: "Elo" },
+      { label: "Claude Opus 5.5 (Code2Video-AA)", value: 1536, max: 1700, color: "#c2410c", unit: "Elo" },
+      { label: "Gemini 4 Neon (Design Arena 3D)", value: 1472, max: 1700, color: "#1d4ed8", unit: "Elo" },
+      { label: "GPT-6 Astra Max (Code2Video-AA)", value: 1427, max: 1700, color: "#0f766e", unit: "Elo" },
+      { label: "Gemini 4 Argon (Code2Video-AA)", value: 1259, max: 1700, color: "#1d4ed8", unit: "Elo" },
+      { label: "Gemini 3.1 Pro (3DCodeArena)", value: 1116, max: 1700, color: "#1d4ed8", unit: "Elo" },
+      { label: "Claude Opus 4.7 (3DCodeBench)", value: 977, max: 1700, color: "#c2410c", unit: "Elo" },
+    ];
+
+    const W = 540;
+    const H = 270;
+    const margin = { top: 14, right: 54, bottom: 20, left: 210 };
+    const plotW = W - margin.left - margin.right;
+    const plotH = H - margin.top - margin.bottom;
+    const rowH = plotH / series.length;
+
+    const svg = svgEl("svg", {
+      viewBox: `0 0 ${W} ${H}`,
+      role: "img",
+      "aria-label": "Cross-ecosystem grounded benchmark Elo comparison",
+    });
+
+    series.forEach((d, idx) => {
+      const y = margin.top + idx * rowH + 5;
+      const h = Math.max(14, rowH - 11);
+      const w = (d.value / d.max) * plotW;
+
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: margin.left - 8,
+            y: y + h / 2 + 4,
+            "text-anchor": "end",
+            "font-size": "11",
+            fill: "#262b35",
+          },
+          d.label
+        )
+      );
+
+      const rect = svgEl("rect", {
+        x: margin.left,
+        y,
+        width: Math.max(4, w),
+        height: h,
+        rx: 3,
+        fill: d.color,
+      });
+
+      rect.addEventListener("mousemove", (e) =>
+        showTooltip(e, `<strong>${esc(d.label)}</strong><br/>Score: <strong>${d.value} ${d.unit}</strong>`)
+      );
+      rect.addEventListener("mouseleave", hideTooltip);
+      svg.appendChild(rect);
+
+      svg.appendChild(
+        svgEl(
+          "text",
+          {
+            x: margin.left + w + 6,
+            y: y + h / 2 + 4,
+            "font-size": "11",
+            "font-weight": "700",
+            fill: "#131720",
+            "font-family": "var(--mono)",
+          },
+          `${d.value}`
+        )
+      );
+    });
+
+    wrap.appendChild(svg);
+  }
+
+  function renderTables(stats) {
+    const gapTbody = document.querySelector("#gap-tracker-table tbody");
+    gapTbody.innerHTML = stats.track_a_summary.gap_tracker
+      .map((g) => {
+        const cls = g.followup_count > 0 ? "delta-pos" : "";
+        const handles = g.sample_handles?.length ? g.sample_handles.join(", ") : "—";
+        return `
+        <tr>
+          <td><code>${esc(g.tool)}</code></td>
+          <td>${esc(g.baseline_status)}</td>
+          <td class="mono ${cls}">${g.followup_count}</td>
+          <td><span class="mono">${esc(handles)}</span><br/><small style="color:var(--muted)">${esc(g.notes)}</small></td>
+        </tr>`;
+      })
+      .join("");
+
+    const benchTbody = document.querySelector("#benchmark-table tbody");
+    benchTbody.innerHTML = stats.cross_ecosystem_benchmarks
+      .map(
+        (b) => `
+      <tr>
+        <td><strong>${esc(b.benchmark)}</strong><br/><small style="color:var(--muted)">${esc(b.metric)}</small></td>
+        <td>${esc(b.astra_value)}</td>
+        <td>${esc(b.claude_value)}</td>
+        <td>${esc(b.gemini_value)}</td>
+        <td><a href="${esc(safeHttpsUrl(b.source_url))}" target="_blank" rel="noopener noreferrer">Source &nearr;</a></td>
+      </tr>`
+      )
+      .join("");
+  }
+
+  function renderShowcaseFilters(curated) {
+    const counts = { all: curated.length, astra: 0, claude: 0, gemini: 0, multi_model: 0 };
+    curated.forEach((p) => {
+      if (counts[p.ecosystem] !== undefined) counts[p.ecosystem] += 1;
+    });
+
+    const specs = [
+      { key: "all", label: `All (${counts.all})` },
+      { key: "astra", label: `GPT-6.3 Astra (${counts.astra})` },
+      { key: "claude", label: `Claude (${counts.claude})` },
+      { key: "gemini", label: `Gemini (${counts.gemini})` },
+      { key: "multi_model", label: `Cross-Model (Opus+Astra+Neon) (${counts.multi_model})` },
+    ];
+
+    const bar = document.getElementById("eco-filter-bar");
+    bar.innerHTML = specs
+      .map(
+        (s) => `
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${activeShowcaseFilter === s.key}"
+        class="filter-pill ${activeShowcaseFilter === s.key ? "active" : ""}"
+        data-eco="${esc(s.key)}"
+      >${esc(s.label)}</button>`
+      )
+      .join("");
+
+    bar.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeShowcaseFilter = btn.getAttribute("data-eco") || "all";
+        renderShowcaseFilters(curated);
+        renderShowcaseCards(curated);
+      });
+    });
+  }
+
+  function renderShowcaseCards(curated) {
+    const grid = document.getElementById("showcase-grid");
+    const totalEl = document.getElementById("showcase-total-label");
+    if (totalEl) totalEl.textContent = String(curated.length);
+
+    const visible =
+      activeShowcaseFilter === "all"
+        ? curated
+        : curated.filter((p) => p.ecosystem === activeShowcaseFilter);
+
+    grid.innerHTML = visible
+      .map((p) => {
+        const ecoInfo = ECO_META[p.ecosystem] || { label: p.ecosystem };
+        const stagesHtml = (p.stages || [])
+          .map(
+            (st) => `
+          <div class="stage-node">
+            <div class="stage-step">Stage ${esc(st.step)}</div>
+            <div class="stage-name">${esc(st.name)}</div>
+            <span class="stage-role">${esc(st.role)}</span>
+            <p class="stage-mech">${esc(st.mechanism)}</p>
+          </div>`
+          )
+          .join("");
+
+        let handoffHtml = "";
+        if (Array.isArray(p.role_handoff_map) && p.role_handoff_map.length > 0) {
+          const modelsLine = (p.collaborating_models || [])
+            .map((m) => `<span class="meta-badge">${esc(m)}</span>`)
+            .join(" ");
+          const rows = p.role_handoff_map
+            .map(
+              (h) => `
+            <tr>
+              <td class="mono">${esc(h.step)}</td>
+              <td><strong>${esc(h.stage)}</strong></td>
+              <td><code>${esc(h.model)}</code></td>
+              <td>${esc(h.responsibility)}</td>
+            </tr>`
+            )
+            .join("");
+          handoffHtml = `
+          <div class="handoff-box">
+            <div class="handoff-box-head">
+              <span>Cross-Model Role Handoff Map</span>
+              <div class="pill-wrap">${modelsLine}</div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr><th>#</th><th>Stage</th><th>Model</th><th>Responsibility</th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>`;
+        }
+
+        const promptsHtml = (p.prompt_templates || [])
+          .map(
+            (pt, idx) => `
+          <details class="prompt-details" ${idx === 0 ? "open" : ""}>
+            <summary class="prompt-summary">
+              <span class="prompt-summary-left">
+                <span>Prompt: ${esc(pt.label)}</span>
+                <span class="prov-tag">${esc(pt.provenance)}</span>
+              </span>
+              <button type="button" class="copy-btn" data-copy-text="${esc(pt.text)}">Copy</button>
+            </summary>
+            <div class="prompt-body">
+              <pre class="prompt-pre">${esc(pt.text)}</pre>
+            </div>
+          </details>`
+          )
+          .join("");
+
+        const pros = (p.metrics_and_tradeoffs?.pros || [])
+          .map((x) => `<li>${esc(x)}</li>`)
+          .join("");
+        const cons = (p.metrics_and_tradeoffs?.cons || [])
+          .map((x) => `<li>${esc(x)}</li>`)
+          .join("");
+        const sources = (p.source_urls || [])
+          .map(
+            (s) =>
+              `<a class="source-link-btn" href="${esc(safeHttpsUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label || "Source")} &nearr;</a>`
+          )
+          .join("");
+
+        return `
+        <article class="pipeline-card eco-${esc(p.ecosystem)}">
+          <div class="pipeline-head">
+            <div>
+              <div class="pipeline-badges">
+                <span class="eco-badge ${esc(p.ecosystem)}">${esc(ecoInfo.label)}</span>
+                <span class="meta-badge">${esc(p.generation_paradigm)}</span>
+                <span class="meta-badge">${esc(p.maturity_tier)}</span>
+              </div>
+              <h3 class="pipeline-title">${esc(p.title)}</h3>
+              <div class="pipeline-author">${esc(p.author_or_org)} · <code>${esc(p.pipeline_id)}</code></div>
+            </div>
+            <div class="pipeline-telemetry">
+              <div class="telemetry-chip"><strong>Latency</strong>${esc(p.metrics_and_tradeoffs?.typical_latency)}</div>
+              <div class="telemetry-chip"><strong>Cost</strong>${esc(p.metrics_and_tradeoffs?.typical_cost)}</div>
+            </div>
+          </div>
+
+          <p class="pipeline-summary">${esc(p.summary)}</p>
+
+          <div class="stages-flow">${stagesHtml}</div>
+          ${handoffHtml}
+
+          <div class="pill-group-row">
+            <div class="pill-list-box">
+              <div class="pill-list-label">Tooling Stack</div>
+              <div class="pill-wrap">${(p.tooling_stack || []).map((t) => `<span class="tech-pill">${esc(t)}</span>`).join("")}</div>
+            </div>
+            <div class="pill-list-box">
+              <div class="pill-list-label">QA &amp; Determinism Gates</div>
+              <div class="pill-wrap">${(p.qa_and_determinism_mechanisms || []).map((q) => `<span class="tech-pill">${esc(q)}</span>`).join("")}</div>
+            </div>
+          </div>
+
+          ${promptsHtml}
+
+          <div class="tradeoffs-row">
+            <div>
+              <div class="pill-list-label" style="color:var(--positive)">Strengths</div>
+              <ul class="tradeoff-list">${pros}</ul>
+            </div>
+            <div>
+              <div class="pill-list-label" style="color:var(--negative)">Constraints &amp; Tradeoffs</div>
+              <ul class="tradeoff-list">${cons}</ul>
+            </div>
+          </div>
+
+          <div class="source-links-row">
+            <span class="pill-list-label" style="margin:0">Verified Sources:</span>
+            ${sources}
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    grid.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        evt.stopPropagation();
+        const text = btn.getAttribute("data-copy-text") || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1200);
+      });
+    });
+  }
+
+  function buildExplorerRows(data) {
+    const rows = [];
+
+    for (const c of data.followup_cases || []) {
+      rows.push({
+        dataset: "track_a",
+        datasetLabel: "Track A (X)",
+        id: c.case_id,
+        statusId: c.status_id,
+        authorOrTitle: c.handle,
+        category: c.scenario_code,
+        categoryDetail: c.scenario_label,
+        language: c.language,
+        regime: c.execution_regime,
+        tooling: c.tech_stack || [],
+        summary: c.summary,
+        timestamp: c.published_at_utc,
+        url: c.source_url,
+        searchBlob: [
+          c.case_id,
+          c.status_id,
+          c.handle,
+          c.scenario_code,
+          c.scenario_label,
+          c.language,
+          c.execution_regime,
+          ...(c.tech_stack || []),
+          c.summary,
+        ]
+          .join(" ")
+          .toLowerCase(),
+      });
+    }
+
+    for (const p of data.all_pipelines || []) {
+      const dsKey = `track_b_${p.ecosystem}`;
+      rows.push({
+        dataset: dsKey,
+        datasetLabel: `Track B (${ECO_META[p.ecosystem]?.short || p.ecosystem})`,
+        id: p.pipeline_id,
+        statusId: "",
+        authorOrTitle: `${p.title} — ${p.author_or_org}`,
+        category: p.generation_paradigm,
+        categoryDetail: p.maturity_tier,
+        language: "MULTI",
+        regime: p.generation_paradigm,
+        tooling: p.tooling_stack || [],
+        summary: p.summary,
+        timestamp: "",
+        url: p.primary_source_url,
+        searchBlob: [
+          p.pipeline_id,
+          p.ecosystem,
+          p.title,
+          p.author_or_org,
+          p.generation_paradigm,
+          ...(p.collaborating_models || []),
+          ...(p.tooling_stack || []),
+          p.summary,
+        ]
+          .join(" ")
+          .toLowerCase(),
+      });
+    }
+
+    for (const gp of data.gemini_patterns || []) {
+      rows.push({
+        dataset: "gemini_patterns",
+        datasetLabel: "Track B3 (Prompt)",
+        id: gp.pattern_id,
+        statusId: "",
+        authorOrTitle: `${gp.title} (${gp.model_family})`,
+        category: gp.generation_paradigm,
+        categoryDetail: gp.prompt_provenance,
+        language: "MULTI",
+        regime: gp.generation_paradigm,
+        tooling: gp.tooling_stack || [],
+        summary: `${gp.strengths_and_failure_modes} | Prompt: ${gp.prompt_text.slice(0, 140)}…`,
+        timestamp: "",
+        url: gp.source_url,
+        searchBlob: [
+          gp.pattern_id,
+          gp.title,
+          gp.model_family,
+          gp.generation_paradigm,
+          ...(gp.tooling_stack || []),
+          gp.prompt_text,
+          gp.strengths_and_failure_modes,
+        ]
+          .join(" ")
+          .toLowerCase(),
+      });
+    }
+
+    return rows;
+  }
+
+  function renderExplorer(allRows) {
+    const searchEl = document.getElementById("record-query-input");
+    const dsEl = document.getElementById("filter-source-kind");
+    const scEl = document.getElementById("filter-scenario");
+    const langEl = document.getElementById("filter-language");
+    const regEl = document.getElementById("filter-regime");
+    const tbody = document.getElementById("record-tbody");
+    const countLabel = document.getElementById("record-count-label");
+
+    function applyFilters() {
+      const q = (searchEl.value || "").trim().toLowerCase();
+      const ds = dsEl.value;
+      const sc = scEl.value;
+      const lang = langEl.value;
+      const reg = regEl.value;
+
+      const filtered = allRows.filter((r) => {
+        if (ds !== "all" && r.dataset !== ds) return false;
+        if (sc !== "all" && r.category !== sc) return false;
+        if (lang !== "all" && r.language !== lang) return false;
+        if (reg !== "all" && r.regime !== reg) return false;
+        if (q && !r.searchBlob.includes(q)) return false;
+        return true;
+      });
+
+      countLabel.textContent = `Showing ${filtered.length} of ${allRows.length} verified records`;
+
+      tbody.innerHTML = filtered
+        .map(
+          (r) => `
+        <tr>
+          <td>
+            <span class="status-chip">${esc(r.datasetLabel)}</span><br/>
+            <small class="mono">${esc(r.id)}</small>
+            ${r.statusId ? `<br/><small class="mono" style="color:var(--muted)">${esc(r.statusId)}</small>` : ""}
+          </td>
+          <td><strong>${esc(r.authorOrTitle)}</strong>${r.timestamp ? `<br/><small class="mono" style="color:var(--muted)">${esc(r.timestamp)}</small>` : ""}</td>
+          <td><code>${esc(r.category)}</code><br/><small style="color:var(--muted)">${esc(r.categoryDetail)}</small></td>
+          <td><span class="mono">${esc(r.language)}</span><br/><small>${esc(r.regime)}</small></td>
+          <td><div class="pill-wrap">${r.tooling.slice(0, 5).map((t) => `<span class="tech-pill">${esc(t)}</span>`).join("")}</div></td>
+          <td>${esc(r.summary)}</td>
+          <td><a class="source-link-btn" href="${esc(safeHttpsUrl(r.url))}" target="_blank" rel="noopener noreferrer">Open &nearr;</a></td>
+        </tr>`
+        )
+        .join("");
+    }
+
+    [searchEl, dsEl, scEl, langEl, regEl].forEach((el) => {
+      el.addEventListener("input", applyFilters);
+      el.addEventListener("change", applyFilters);
+    });
+
+    document.getElementById("reset-query-btn").addEventListener("click", () => {
+      searchEl.value = "";
+      dsEl.value = "all";
+      scEl.value = "all";
+      langEl.value = "all";
+      regEl.value = "all";
+      applyFilters();
+    });
+
+    applyFilters();
+  }
+
+  function wireChartToggles(stats) {
+    document.querySelectorAll("[data-chart-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scenarioMode = btn.getAttribute("data-chart-mode") || "pct";
+        document.querySelectorAll("[data-chart-mode]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderScenarioChart(stats);
+      });
+    });
+
+    document.querySelectorAll("[data-tool-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toolingMode = btn.getAttribute("data-tool-mode") || "track_a";
+        document.querySelectorAll("[data-tool-mode]").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderToolingChart(stats);
+      });
+    });
+  }
+
+  async function init() {
+    try {
+      const resp = await fetch("./data.json", { cache: "no-store" });
+      if (!resp.ok) {
+        throw new Error(`HTTP ${resp.status} loading ./data.json`);
+      }
+      appData = await resp.json();
+      const stats = appData.stats;
+      const curated = appData.curated_pipelines || [];
+
+      renderKpis(stats);
+      renderScenarioChart(stats);
+      renderToolingChart(stats);
+      renderBenchmarkChart();
+      renderTables(stats);
+      wireChartToggles(stats);
+      renderShowcaseFilters(curated);
+      renderShowcaseCards(curated);
+      renderExplorer(buildExplorerRows(appData));
+    } catch (err) {
+      const kpiStrip = document.getElementById("kpi-strip");
+      if (kpiStrip) {
+        kpiStrip.innerHTML = `<div class="kpi-card"><strong>Data Load Error</strong><p>${esc(err.message)}</p></div>`;
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
